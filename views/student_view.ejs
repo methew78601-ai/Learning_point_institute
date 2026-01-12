@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal | Dashboard</title>
+  
+  <!-- Fonts: Nunito (Very Important) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link rel="icon" href="/assets/centre-logo-PNG.png" type="image/png">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  
+  <!-- Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    /* --- 1. CORE VARIABLES & RESET --- */
+    :root {
+      /* Colors */
+      --primary: #4338ca;      /* Indigo 700 */
+      --primary-light: #e0e7ff; /* Indigo 100 */
+      --secondary: #0d9488;    /* Teal 600 */
+      --secondary-light: #ccfbf1; /* Teal 100 */
+      --accent: #8b5cf6;       /* Violet 500 */
+      
+      --bg-body: #f3f4f6;      /* Cool Gray 100 */
+      --bg-card: #ffffff;
+      
+      --text-main: #1f2937;    /* Gray 800 */
+      --text-muted: #6b7280;   /* Gray 500 */
+      --text-light: #9ca3af;   /* Gray 400 */
+      
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+
+      /* Dimensions */
+      --sidebar-width: 280px;
+      --header-height: 70px;
+      
+      /* Effects */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+
+    body {
+      font-family: 'Nunito', sans-serif; /* Applied Globally */
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-weight: 400;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 { font-weight: 800; color: var(--text-main); letter-spacing: -0.025em; }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .text-muted { color: var(--text-muted); }
+    .text-primary { color: var(--primary); }
+
+    /* --- 2. LAYOUT --- */
+    .app-container { display: flex; min-height: 100vh; }
+
+    /* --- 3. SIDEBAR (Advanced) --- */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--bg-card);
+      height: 100vh;
+      position: fixed;
+      left: 0; top: 0;
+      border-right: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      z-index: 50;
+      transition: var(--transition);
+      box-shadow: var(--shadow-sm);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+    }
+
+    .sidebar-brand {
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .brand-logo {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border-radius: 12px;
+      display: grid; place-items: center;
+      color: white; font-size: 1.25rem;
+      box-shadow: 0 4px 10px rgba(67, 56, 202, 0.3);
+    }
+
+    .brand-text { font-size: 1.25rem; font-weight: 900; color: var(--text-main); }
+
+    .sidebar-menu {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex; flex-direction: column; gap: 4px;
+    }
+
+    /* Scrollbar for sidebar */
+    .sidebar-menu::-webkit-scrollbar { width: 4px; }
+    .sidebar-menu::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 4px; }
+
+    .menu-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      margin: 16px 12px 8px;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-item { position: relative; }
+
+    .nav-link {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .nav-link:hover { background: var(--bg-body); color: var(--primary); }
+    .nav-link.active { background: var(--primary-light); color: var(--primary); }
+    .nav-link i { width: 24px; text-align: center; margin-right: 8px; font-size: 1.1em; }
+    .nav-link .arrow { font-size: 0.8em; transition: transform 0.3s; }
+
+    /* Submenu */
+    .submenu {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease-in-out;
+      padding-left: 12px;
+    }
+    .nav-item.open .submenu { max-height: 300px; }
+    .nav-item.open .nav-link .arrow { transform: rotate(180deg); }
+
+    .submenu-link {
+      display: flex; align-items: center;
+      padding: 10px 16px 10px 42px; /* Indented */
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .submenu-link::before {
+      content: ''; position: absolute; left: 28px; top: 50%;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #d1d5db; transform: translateY(-50%);
+    }
+    .submenu-link:hover { color: var(--primary); }
+    .submenu-link:hover::before { background: var(--primary); }
+
+    .user-profile {
+      margin: 16px; padding: 16px;
+      background: var(--bg-body);
+      border-radius: 16px;
+      display: flex; align-items: center; gap: 12px;
+      border: 1px solid #e5e7eb;
+    }
+    .user-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      object-fit: cover; border: 2px solid white;
+      box-shadow: var(--shadow-sm);
+    }
+    .user-info h4 { font-size: 0.9rem; margin-bottom: 2px; }
+    .user-info p { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* --- 4. MAIN CONTENT --- */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 30px 40px;
+      width: calc(100% - var(--sidebar-width));
+    }
+
+    /* Header */
+    .top-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 32px;
+    }
+    .page-title { font-size: 1.75rem; font-weight: 900; color: var(--text-main); }
+    .breadcrumbs { font-size: 0.875rem; color: var(--text-muted); margin-top: 4px; }
+
+    /* --- 5. DASHBOARD CARDS (Phoenix Style) --- */
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 32px; }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(229, 231, 235, 0.5);
+      transition: var(--transition);
+      display: flex; flex-direction: column; justify-content: space-between;
+      height: 100%;
+    }
+    .kpi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+
+    .kpi-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .kpi-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.25rem;
+    }
+    .kpi-value { font-size: 2rem; font-weight: 800; color: var(--text-main); letter-spacing: -1px; }
+    .kpi-label { font-size: 0.875rem; font-weight: 600; color: var(--text-muted); }
+    
+    .badge {
+      padding: 4px 10px; border-radius: 20px;
+      font-size: 0.75rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .badge-up { background: #dcfce7; color: #166534; }
+    .badge-down { background: #fee2e2; color: #991b1b; }
+
+    /* Colors for Cards */
+    .bg-indigo-soft { background: var(--primary-light); color: var(--primary); }
+    .bg-teal-soft { background: var(--secondary-light); color: var(--secondary); }
+    .bg-orange-soft { background: #ffedd5; color: #c2410c; }
+    .bg-violet-soft { background: #f3e8ff; color: #7e22ce; }
+
+    /* --- 6. CHARTS & SECTIONS --- */
+    .content-grid {
+      display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 32px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(229, 231, 235, 0.5);
+      display: flex; flex-direction: column;
+      opacity: 0; transform: translateY(12px);
+      transition: var(--transition);
+    }
+    .panel.in-view { opacity: 1; transform: translateY(0); }
+
+    .panel-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 24px;
+    }
+    .panel-title { font-size: 1.1rem; font-weight: 800; }
+
+    .chart-box { position: relative; height: 320px; width: 100%; }
+    .doughnut-box { position: relative; height: 260px; display: flex; justify-content: center; }
+    .chart-box canvas, .doughnut-box canvas { width: 100% !important; height: 100% !important; }
+
+    /* --- 7. TABLES & LISTS --- */
+    .table-wrapper { overflow-x: auto; }
+    table { width: 100%; border-collapse: separate; border-spacing: 0; }
+    th {
+      text-align: left; padding: 16px;
+      font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--text-muted); border-bottom: 2px solid #f3f4f6;
+    }
+    td {
+      padding: 16px; font-size: 0.9rem; font-weight: 600; color: var(--text-main);
+      border-bottom: 1px solid #f3f4f6;
+    }
+    tr:last-child td { border-bottom: none; }
+    
+    .status-badge {
+      padding: 6px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 700;
+      text-transform: capitalize;
+    }
+    .status-success { background: #dcfce7; color: #166534; }
+    .status-pending { background: #fee2e2; color: #991b1b; }
+    .status-warning { background: #fef3c7; color: #92400e; }
+
+    /* --- 8. COURSE CARDS --- */
+    .course-card {
+      border: 1px solid #e5e7eb; border-radius: var(--radius-lg);
+      overflow: hidden; transition: var(--transition);
+    }
+    .course-card:hover { border-color: var(--primary); box-shadow: var(--shadow-md); }
+    .course-header { background: var(--primary); padding: 20px; color: white; }
+    .course-body { padding: 20px; }
+    
+    .progress-bar {
+      height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; margin: 10px 0;
+    }
+    .progress-fill { height: 100%; background: var(--secondary); border-radius: 4px; width: 0; transition: width 1s ease; }
+
+    /* --- 9. SECTIONS VISIBILITY --- */
+    .section-view { display: none; animation: fadeUp 0.4s ease; }
+    .section-view.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Mobile */
+    .mobile-toggle { display: none; }
+    .overlay { display: none; }
+
+    @media (max-width: 1024px) {
+      .app-container { flex-direction: column; }
+      .sidebar { transform: translateX(-100%); width: 84vw; height: 100dvh; }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; width: 100%; padding: 20px; }
+      .content-grid { grid-template-columns: 1fr; }
+      .chart-box { height: 220px; }
+      .doughnut-box { height: 200px; }
+      .mobile-toggle { display: block; background: none; border: none; font-size: 1.5rem; color: var(--text-main); cursor: pointer; }
+      .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 40; display: none; }
+      .overlay.show { display: block; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { width: 88vw; }
+    }
+
+    @media (max-width: 480px) {
+      .panel { padding: 16px; }
+      .kpi-value { font-size: 1.6rem; }
+      .kpi-label { font-size: 0.8rem; }
+      .grid-4 { gap: 16px; }
+      .chart-box { height: 180px; }
+      .doughnut-box { height: 170px; }
+      .sidebar { width: 92vw; }
+    }
+  </style>
+</head>
+<body>
+
+  <% 
+    // --- SERVER DATA PROCESSING ---
+    const totalFees = Number(student.totalFees || 0);
+    const paidAmount = Number(student.paidAmount || 0);
+    const pendingAmount = Number(student.pendingAmount ?? Math.max(totalFees - paidAmount, 0));
+    
+    // Calculate Progress (Mock logic if not available)
+    const startDate = new Date(student.courseStartDate || new Date());
+    const now = new Date();
+    // Assuming 6 months course if duration not parseable
+    const courseDurationMonths = parseInt(student.courseDuration) || 6; 
+    const diffTime = Math.abs(now - startDate);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+    const totalDays = courseDurationMonths * 30;
+    let progressPercent = Math.min(Math.round((diffDays / totalDays) * 100), 100);
+    if(isNaN(progressPercent)) progressPercent = 0;
+    
+    const transactions = Array.isArray(student.feesHistory) 
+        ? student.feesHistory.slice().sort((a,b) => new Date(b.date) - new Date(a.date)) 
+        : [];
+        
+    const personalMaterials = student.studyMaterials || [];
+    const general = typeof generalMaterials !== 'undefined' ? generalMaterials : [];
+    const materials = [...personalMaterials, ...general];
+  %>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="brand-text">EduPortal</div>
+        <button class="sidebar-close-btn" id="studentSidebarClose" aria-label="Close sidebar"><i class="fa-solid fa-times"></i></button>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-label">Main</div>
+        
+        <div class="nav-item">
+          <a href="#" class="nav-link active" data-target="dashboard">
+            <span><i class="fa-solid fa-grid-2"></i> Dashboard</span>
+          </a>
+        </div>
+
+        <div class="menu-label">Academic</div>
+
+        <!-- Fee Submenu -->
+        <div class="nav-item" id="fee-nav">
+          <div class="nav-link" onclick="toggleSubmenu(this)">
+            <span><i class="fa-solid fa-wallet"></i> Fee Details</span>
+            <i class="fa-solid fa-chevron-down arrow"></i>
+          </div>
+          <div class="submenu">
+            <a href="#" class="submenu-link" onclick="activateSection('fees')">Overview</a>
+            <a href="#" class="submenu-link" onclick="activateSection('fees'); scrollToElement('payment-history')">Payment History</a>
+            <a href="#" class="submenu-link" onclick="activateSection('fees'); scrollToElement('breakdown')">Fee Breakdown</a>
+          </div>
+        </div>
+
+        <!-- Course Submenu -->
+        <div class="nav-item">
+          <div class="nav-link" onclick="toggleSubmenu(this)">
+            <span><i class="fa-solid fa-book-open"></i> My Courses</span>
+            <i class="fa-solid fa-chevron-down arrow"></i>
+          </div>
+          <div class="submenu">
+            <a href="#" class="submenu-link" onclick="activateSection('courses')">Enrolled Courses</a>
+            <a href="#" class="submenu-link" onclick="activateSection('courses')">Course Progress</a>
+          </div>
+        </div>
+
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-target="materials">
+            <span><i class="fa-solid fa-folder-open"></i> Study Materials</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-target="mocktests">
+            <span><i class="fa-solid fa-laptop-code"></i> Mock Tests</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-target="results">
+            <span><i class="fa-solid fa-square-poll-vertical"></i> Results</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-target="certificates">
+            <span><i class="fa-solid fa-certificate"></i> Certificates</span>
+          </a>
+        </div>
+        
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-target="admit">
+            <span><i class="fa-solid fa-id-card"></i> Admit Card</span>
+          </a>
+        </div>
+
+        <div class="menu-label">Account</div>
+        
+        <div class="nav-item">
+          <a href="#" class="nav-link" data-target="profile">
+            <span><i class="fa-solid fa-user"></i> Profile</span>
+          </a>
+        </div>
+
+        <div class="nav-item">
+          <a href="/login" class="nav-link" style="color: var(--danger);">
+            <span><i class="fa-solid fa-right-from-bracket"></i> Logout</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="user-profile">
+        <img src="<%= student.photoPath || 'https://ui-avatars.com/api/?name=' + student.name + '&background=random' %>" class="user-avatar" alt="User">
+        <div class="user-info">
+          <h4><%= student.name %></h4>
+          <p><%= student.regNumber || 'Student' %></p>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="top-header">
+        <div>
+          <button class="mobile-toggle" id="mobileToggle"><i class="fa-solid fa-bars"></i></button>
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+          <div class="breadcrumbs">Home &gt; <span id="breadCrumbCurrent">Dashboard</span></div>
+        </div>
+        <div style="display: flex; gap: 16px;">
+            <div class="badge badge-up" style="font-size: 0.9rem; padding: 8px 16px;">
+                <i class="fa-solid fa-circle-check"></i> <%= student.courseStatus || 'Active Student' %>
+            </div>
+        </div>
+      </header>
+
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="dashboard" class="section-view active">
+        <!-- Top Cards -->
+        <div class="grid-4">
+          <!-- Total Fee -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="kpi-icon bg-indigo-soft"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+              <span class="badge badge-up">Committed</span>
+            </div>
+            <div>
+              <div class="kpi-value">₹<%= totalFees.toLocaleString() %></div>
+              <div class="kpi-label">Total Course Fee</div>
+            </div>
+          </div>
+
+          <!-- Paid -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="kpi-icon bg-teal-soft"><i class="fa-solid fa-wallet"></i></div>
+              <span class="badge badge-up"><%= Math.round((paidAmount/totalFees)*100) || 0 %>% Paid</span>
+            </div>
+            <div>
+              <div class="kpi-value text-primary">₹<%= paidAmount.toLocaleString() %></div>
+              <div class="kpi-label">Amount Paid</div>
+            </div>
+          </div>
+
+          <!-- Pending -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="kpi-icon bg-orange-soft"><i class="fa-solid fa-clock"></i></div>
+              <span class="badge badge-down">Due</span>
+            </div>
+            <div>
+              <div class="kpi-value" style="color: var(--danger);">₹<%= pendingAmount.toLocaleString() %></div>
+              <div class="kpi-label">Pending Dues</div>
+            </div>
+          </div>
+
+          <!-- Progress -->
+          <div class="kpi-card">
+            <div class="kpi-header">
+              <div class="kpi-icon bg-violet-soft"><i class="fa-solid fa-chart-line"></i></div>
+              <span class="badge badge-up">On Track</span>
+            </div>
+            <div>
+              <div class="kpi-value"><%= progressPercent %>%</div>
+              <div class="kpi-label">Course Completion</div>
+            </div>
+          </div>
+        </div>
+
+        
+        <!-- Charts Grid -->
+        <div class="content-grid">
+          <!-- Main Growth Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Fee Payment Growth</div>
+              <select style="border:1px solid #e5e7eb; padding:4px 8px; border-radius:8px; font-family:'Nunito';">
+                <option>This Year</option>
+              </select>
+            </div>
+            <div class="chart-box">
+              <canvas id="growthChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Status Chart -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">Payment Status</div>
+            </div>
+            <div class="doughnut-box">
+              <canvas id="statusChart"></canvas>
+            </div>
+            <div style="text-align: center; margin-top: 10px;">
+                <p class="text-muted text-sm">Total: ₹<%= totalFees.toLocaleString() %></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Attendance Chart (New) -->
+        <div class="panel" style="margin-bottom: 32px;">
+            <div class="panel-header">
+                <div class="panel-title">Student Attendance & Activity</div>
+                <div class="badge badge-up"><%= typeof attendancePercent !== 'undefined' ? attendancePercent : 0 %>% Attendance</div>
+            </div>
+            <div class="chart-box" style="height: 250px;">
+                <canvas id="attendanceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Activity / Transactions -->
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">Recent Transactions</div>
+            <a href="#" onclick="activateSection('fees')" class="text-primary text-sm font-bold">View All</a>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Transaction ID</th>
+                  <th>Mode</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% if(transactions.length === 0) { %>
+                    <tr><td colspan="5" style="text-align:center;">No transactions found.</td></tr>
+                <% } else { %>
+                    <% transactions.slice(0, 5).forEach(t => { %>
+                        <tr>
+                            <td><%= t.date %></td>
+                            <td>#TXN-<%= Math.floor(Math.random()*10000) %></td>
+                            <td><%= t.mode %></td>
+                            <td class="font-bold">₹<%= Number(t.amount).toLocaleString() %></td>
+                            <td><span class="status-badge status-success">Completed</span></td>
+                        </tr>
+                    <% }) %>
+                <% } %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FEES VIEW -->
+      <section id="fees" class="section-view">
+        <div class="grid-4" id="breakdown">
+             <!-- Reusing similar cards for breakdown logic -->
+             <div class="kpi-card" style="background: linear-gradient(135deg, var(--primary), var(--accent)); color: white;">
+                <div class="kpi-header">
+                    <div class="kpi-icon" style="background: rgba(255,255,255,0.2); color: white;"><i class="fa-solid fa-wallet"></i></div>
+                </div>
+                <div>
+                    <div class="kpi-value" style="color: white;">₹<%= paidAmount.toLocaleString() %></div>
+                    <div class="kpi-label" style="color: rgba(255,255,255,0.8);">Total Paid</div>
+                </div>
+             </div>
+             <div class="kpi-card">
+                 <div class="kpi-value text-muted">₹<%= totalFees.toLocaleString() %></div>
+                 <div class="kpi-label">Total Course Fee</div>
+             </div>
+             <div class="kpi-card">
+                 <div class="kpi-value" style="color: var(--danger);">₹<%= pendingAmount.toLocaleString() %></div>
+                 <div class="kpi-label">Remaining Balance</div>
+             </div>
+        </div>
+
+        <div class="panel" style="margin-top: 32px;" id="payment-history">
+            <div class="panel-header">
+                <div class="panel-title">Full Payment History</div>
+                <button class="badge badge-up" style="border:none; cursor:pointer;"><i class="fa-solid fa-download"></i> Download Statement</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Mode</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% transactions.forEach(t => { %>
+                            <tr>
+                                <td><%= t.date %></td>
+                                <td><%= t.remark || 'Course Fee Installment' %></td>
+                                <td><span style="background:#f3f4f6; padding:4px 8px; border-radius:4px;"><%= t.mode %></span></td>
+                                <td class="font-bold">₹<%= Number(t.amount).toLocaleString() %></td>
+                                <td><span class="status-badge status-success">Paid</span></td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+      </section>
+
+      <!-- 3. COURSES VIEW -->
+      <section id="courses" class="section-view">
+        <div class="grid-4" style="grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));">
+            <div class="course-card" style="padding: 0; overflow: hidden; border: 1px solid #e5e7eb; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
+                <div style="height: 160px; background: linear-gradient(135deg, var(--primary), var(--accent)); position: relative; display: flex; align-items: center; justify-content: center;">
+                    <% if(typeof courseDetails !== 'undefined' && courseDetails && courseDetails.image) { %>
+                        <img src="<%= courseDetails.image %>" alt="<%= (typeof courseDetails !== 'undefined' && courseDetails ? courseDetails.name : (student.courseName || 'Course')) %>" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.8;">
+                    <% } else { %>
+                        <i class="fa-solid fa-graduation-cap" style="font-size: 64px; color: rgba(255,255,255,0.3);"></i>
+                    <% } %>
+                    <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 16px; background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);">
+                        <h3 style="color: white; font-size: 1.25rem; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.3);"><%= (typeof courseDetails !== 'undefined' && courseDetails ? courseDetails.name : (student.courseName || 'Computer Course')) %></h3>
+                    </div>
+                </div>
+                <div style="padding: 24px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <div class="badge badge-up" style="font-size: 0.8rem;"><i class="fa-solid fa-circle-check"></i> Active</div>
+                        <span class="text-sm text-muted"><i class="fa-regular fa-clock"></i> <%= (typeof courseDetails !== 'undefined' && courseDetails ? courseDetails.duration : (student.courseDuration || '6 Months')) %></span>
+                    </div>
+                    
+                    <p class="text-muted text-sm" style="margin-bottom: 20px; line-height: 1.6;">
+                        <%= (typeof courseDetails !== 'undefined' && courseDetails && courseDetails.description ? courseDetails.description : "Master the essential skills with our comprehensive curriculum designed for career growth.") %>
+                    </p>
+
+                    <div style="margin-bottom: 8px;">
+                        <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                            <span class="text-sm font-bold">Course Progress</span>
+                            <span class="text-sm font-bold text-primary"><%= progressPercent %>%</span>
+                        </div>
+                        <div class="progress-bar" style="height: 8px;">
+                            <div class="progress-fill" style="width: <%= progressPercent %>%; border-radius: 4px;"></div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid #f3f4f6; display: flex; justify-content: space-between; align-items: center;">
+                        <div class="text-xs text-muted">Started: <%= student.courseStartDate || 'N/A' %></div>
+                        <button class="btn btn-primary btn-sm" onclick="activateSection('materials')">Study Materials</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+
+      <!-- 4. MATERIALS VIEW -->
+      <section id="materials" class="section-view">
+         <div class="panel">
+             <div class="panel-header">
+                 <div class="panel-title">Study Resources</div>
+             </div>
+             <% if(materials.length === 0) { %>
+                <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                    <i class="fa-solid fa-folder-open" style="font-size: 48px; margin-bottom: 16px;"></i>
+                    <p>No materials uploaded yet.</p>
+                </div>
+             <% } else { %>
+                <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px;">
+                    <% materials.forEach(m => { %>
+                        <div style="border: 1px solid #e5e7eb; padding: 20px; border-radius: 12px; text-align: center; transition: var(--transition);" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='#e5e7eb'">
+                            <div style="width: 50px; height: 50px; background: var(--primary-light); color: var(--primary); border-radius: 10px; display: grid; place-items: center; margin: 0 auto 16px; font-size: 24px;">
+                                <i class="fa-solid fa-file-pdf"></i>
+                            </div>
+                            <h4 style="font-size: 1rem; margin-bottom: 4px;"><%= m.title %></h4>
+                            <a href="<%= m.url %>" target="_blank" class="text-primary text-sm font-bold">Download</a>
+                        </div>
+                    <% }) %>
+                </div>
+             <% } %>
+         </div>
+      </section>
+
+      <!-- MOCK TESTS VIEW -->
+      <section id="mocktests" class="section-view">
+          <div class="panel">
+              <div class="panel-header">
+                  <div class="panel-title">Available Mock Tests</div>
+              </div>
+              <% if(typeof mockTests !== 'undefined' && mockTests && mockTests.length > 0) { %>
+                <div class="grid-4" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                    <% mockTests.forEach(test => { %>
+                        <div class="course-card" style="background: white; border: 1px solid #e5e7eb; color: var(--text-main);">
+                            <div style="padding: 20px; border-bottom: 1px solid #f3f4f6;">
+                                <div class="badge badge-up" style="margin-bottom: 12px;">Mock Test</div>
+                                <h3 style="font-size: 1.1rem; margin-bottom: 8px;"><%= test.name %></h3>
+                                <div class="text-sm text-muted">
+                                    <i class="fa-regular fa-clock"></i> <%= test.duration %> Mins &nbsp;|&nbsp; 
+                                    <i class="fa-solid fa-star"></i> <%= test.totalMarks %> Marks
+                                </div>
+                            </div>
+                            <div style="padding: 16px;">
+                                <a href="/student/take-test/<%= test.id %>" class="nav-link active" style="justify-content: center; background: var(--primary); color: white;">
+                                    Attempt Now <i class="fa-solid fa-arrow-right" style="margin-left: 8px;"></i>
+                                </a>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+              <% } else { %>
+                <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                    <i class="fa-solid fa-clipboard-list" style="font-size: 48px; margin-bottom: 16px;"></i>
+                    <p>No mock tests assigned currently.</p>
+                </div>
+              <% } %>
+          </div>
+      </section>
+
+      <!-- RESULTS VIEW -->
+      <section id="results" class="section-view">
+          <!-- 1. Marksheets -->
+          <div class="panel" style="margin-bottom: 32px;">
+              <div class="panel-header">
+                  <div class="panel-title">Official Marksheets</div>
+              </div>
+              <% if(typeof marksheets !== 'undefined' && marksheets && marksheets.length > 0) { %>
+                  <div class="table-wrapper">
+                      <table>
+                          <thead>
+                              <tr>
+                                  <th>Exam Name</th>
+                                  <th>Date</th>
+                                  <th>Grade</th>
+                                  <th>Result</th>
+                                  <th>Action</th>
+                              </tr>
+                          </thead>
+                          <tbody>
+                              <% marksheets.forEach(m => { %>
+                                  <tr>
+                                      <td class="font-bold"><%= m.examName %></td>
+                                      <td><%= new Date(m.uploadedAt).toLocaleDateString() %></td>
+                                      <td><span class="badge badge-up"><%= m.grade %></span></td>
+                                      <td>
+                                          <span class="status-badge <%= m.result === 'Pass' ? 'status-success' : 'status-danger' %>">
+                                              <%= m.result %>
+                                          </span>
+                                      </td>
+                                      <td>
+                                          <% if(m.filePath) { %>
+                                              <a href="<%= m.filePath %>" download class="text-primary font-bold text-sm">Download</a>
+                                          <% } else { %>
+                                              <span class="text-muted text-sm">View Only</span>
+                                          <% } %>
+                                      </td>
+                                  </tr>
+                              <% }) %>
+                          </tbody>
+                      </table>
+                  </div>
+              <% } else { %>
+                  <div style="text-align: center; padding: 20px; color: var(--text-muted);">
+                      <p>No marksheets available.</p>
+                  </div>
+              <% } %>
+          </div>
+
+          <!-- 2. Test Results -->
+          <div class="panel">
+              <div class="panel-header">
+                  <div class="panel-title">Mock Test Performance</div>
+              </div>
+              <% if(typeof results !== 'undefined' && results && results.length > 0) { %>
+                  <div class="grid-4" style="grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));">
+                      <% results.forEach(r => { 
+                          const pct = r.maxScore > 0 ? ((r.score / r.maxScore) * 100).toFixed(1) : 0;
+                          const isPass = pct >= 33;
+                      %>
+                          <div class="course-card" style="background: white; border: 1px solid #e5e7eb; padding: 20px;">
+                              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px;">
+                                  <div>
+                                      <h4 style="font-size: 1rem; font-weight: 700; margin-bottom: 4px;"><%= r.testName %></h4>
+                                      <div class="text-xs text-muted"><%= new Date(r.submittedAt).toLocaleDateString() %></div>
+                                  </div>
+                                  <div class="badge <%= isPass ? 'badge-up' : 'badge-down' %>">
+                                      <%= isPass ? 'Pass' : 'Fail' %>
+                                  </div>
+                              </div>
+                              
+                              <div style="margin-bottom: 16px;">
+                                  <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                                      <span class="text-sm font-bold">Score</span>
+                                      <span class="text-sm font-bold"><%= r.score %> / <%= r.maxScore %></span>
+                                  </div>
+                                  <div class="progress-bar" style="height: 8px;">
+                                      <div class="progress-fill" style="width: <%= pct %>%; background: <%= isPass ? 'var(--success)' : 'var(--danger)' %>; border-radius: 4px;"></div>
+                                  </div>
+                              </div>
+                              
+                              <div style="text-align: center;">
+                                  <span style="font-size: 1.5rem; font-weight: 800; color: <%= isPass ? 'var(--success)' : 'var(--danger)' %>;">
+                                      <%= pct %>%
+                                  </span>
+                              </div>
+                          </div>
+                      <% }) %>
+                  </div>
+              <% } else { %>
+                  <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                      <i class="fa-solid fa-chart-simple" style="font-size: 48px; margin-bottom: 16px;"></i>
+                      <p>No test results available yet.</p>
+                  </div>
+              <% } %>
+          </div>
+      </section>
+
+      <!-- 5. CERTIFICATES VIEW -->
+      <section id="certificates" class="section-view">
+         <div class="panel">
+            <div class="panel-header"><div class="panel-title">My Certificates</div></div>
+            <% if(student.certificatePath) { %>
+                <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+                    <div style="border: 1px solid #e5e7eb; border-radius: 16px; width: 300px; overflow: hidden; box-shadow: var(--shadow-md);">
+                        <div style="height: 200px; background: #f3f4f6; display: grid; place-items: center; color: var(--text-muted);">
+                            <i class="fa-solid fa-certificate" style="font-size: 64px;"></i>
+                        </div>
+                        <div style="padding: 20px;">
+                            <h4 style="margin-bottom: 8px;">Course Completion Certificate</h4>
+                            <div class="badge badge-up" style="margin-bottom: 16px;"><i class="fa-solid fa-check-circle"></i> Verified</div>
+                            <a href="<%= student.certificatePath %>" download class="nav-link active" style="justify-content: center;">Download PDF</a>
+                        </div>
+                    </div>
+                </div>
+            <% } else { %>
+                <div style="text-align: center; padding: 40px;">
+                    <p class="text-muted">No certificates issued yet. Complete your course to earn one!</p>
+                </div>
+            <% } %>
+         </div>
+      </section>
+
+      <!-- 6. ADMIT CARD VIEW -->
+      <section id="admit" class="section-view">
+          <div class="panel">
+              <div class="panel-header"><div class="panel-title">Examination Admit Card</div></div>
+              <% if(student.admitCardPath) { %>
+                  <div style="text-align: center; padding: 40px;">
+                      <div style="width: 80px; height: 80px; background: var(--secondary-light); color: var(--secondary); border-radius: 50%; display: grid; place-items: center; margin: 0 auto 20px; font-size: 32px;">
+                          <i class="fa-solid fa-id-card"></i>
+                      </div>
+                      <h3>Admit Card Available</h3>
+                      <p class="text-muted" style="margin-bottom: 24px;">Your exam admit card has been generated.</p>
+                      <a href="<%= student.admitCardPath %>" download class="nav-link active" style="display: inline-flex; width: auto; padding: 12px 32px;">Download Now</a>
+                  </div>
+              <% } else { %>
+                  <div style="text-align: center; padding: 40px;">
+                      <p class="text-muted">No admit card generated currently.</p>
+                  </div>
+              <% } %>
+          </div>
+      </section>
+
+      <!-- 7. PROFILE VIEW -->
+      <section id="profile" class="section-view">
+          <div class="panel">
+              <div class="panel-header"><div class="panel-title">Student Profile</div></div>
+              <div style="display: flex; gap: 32px; flex-wrap: wrap;">
+                  <img src="<%= student.photoPath || 'https://ui-avatars.com/api/?name=' + student.name %>" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #f3f4f6;">
+                  <div style="flex: 1;">
+                      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px;">
+                          <div>
+                              <div class="text-xs text-muted font-bold uppercase">Full Name</div>
+                              <div class="font-bold text-lg"><%= student.name %></div>
+                          </div>
+                          <div>
+                              <div class="text-xs text-muted font-bold uppercase">Registration ID</div>
+                              <div class="font-bold text-lg"><%= student.regNumber %></div>
+                          </div>
+                          <div>
+                              <div class="text-xs text-muted font-bold uppercase">Email</div>
+                              <div class="font-bold text-lg"><%= student.email || 'N/A' %></div>
+                          </div>
+                          <div>
+                              <div class="text-xs text-muted font-bold uppercase">Phone</div>
+                              <div class="font-bold text-lg"><%= student.mobile || 'N/A' %></div>
+                          </div>
+                          <div>
+                              <div class="text-xs text-muted font-bold uppercase">Father's Name</div>
+                              <div class="font-bold text-lg"><%= student.fatherName || 'N/A' %></div>
+                          </div>
+                          <div>
+                              <div class="text-xs text-muted font-bold uppercase">Address</div>
+                              <div class="font-bold text-lg"><%= student.address || 'N/A' %></div>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    // --- APP LOGIC ---
+
+    // 1. Sidebar Toggles
+    function toggleSubmenu(element) {
+        const parent = element.parentElement;
+        parent.classList.toggle('open');
+    }
+
+    // 2. Navigation System
+    const sections = document.querySelectorAll('.section-view');
+    const links = document.querySelectorAll('[data-target]');
+    const pageTitle = document.getElementById('pageTitle');
+    const breadCrumb = document.getElementById('breadCrumbCurrent');
+
+    function activateSection(targetId) {
+        // Hide all
+        sections.forEach(s => s.classList.remove('active'));
+        // Show target
+        const target = document.getElementById(targetId);
+        if(target) target.classList.add('active');
+        
+        // Update Title
+        const titles = {
+            'dashboard': 'Dashboard',
+            'fees': 'Fee Details',
+            'courses': 'My Courses',
+            'materials': 'Study Materials',
+            'mocktests': 'Mock Tests',
+            'results': 'Results & Marksheets',
+            'certificates': 'Certificates',
+            'admit': 'Admit Card',
+            'profile': 'My Profile'
+        };
+        const name = titles[targetId] || 'Dashboard';
+        pageTitle.textContent = name;
+        breadCrumb.textContent = name;
+        
+        // Close Mobile Sidebar
+        if(window.innerWidth <= 1024) {
+            document.getElementById('sidebar').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+        }
+    }
+    
+    function scrollToElement(id) {
+        setTimeout(() => {
+            const el = document.getElementById(id);
+            if(el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+    }
+
+    links.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            // Handle active state
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            if(!link.parentElement.classList.contains('submenu')) {
+                link.classList.add('active');
+            }
+            activateSection(link.dataset.target);
+        });
+    });
+
+    // Mobile Toggle
+    document.getElementById('mobileToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.add('open');
+        document.getElementById('overlay').classList.add('show');
+    });
+    document.getElementById('overlay').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.remove('open');
+        document.getElementById('overlay').classList.remove('show');
+    });
+    const sClose = document.getElementById('studentSidebarClose');
+    if(sClose){ sClose.addEventListener('click', () => { document.getElementById('sidebar').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); }); }
+
+    // 3. CHART.JS CONFIGURATION (Advanced)
+    Chart.defaults.font.family = "'Nunito', sans-serif";
+    Chart.defaults.color = '#6b7280';
+    const isSmallScreen = window.innerWidth <= 480;
+    
+    // Data Preparation
+    const paid = <%= paidAmount %>;
+    const pending = <%= pendingAmount %>;
+    const history = <%- JSON.stringify(transactions) %>;
+    
+    // Growth Chart Data
+    let cumulative = 0;
+    const labels = ['Start'];
+    const dataPoints = [0];
+    
+    // Sort oldest first for graph
+    const sortedHistory = history.slice().sort((a,b) => new Date(a.date) - new Date(b.date));
+    sortedHistory.forEach(t => {
+        cumulative += Number(t.amount);
+        labels.push(t.date);
+        dataPoints.push(cumulative);
+    });
+
+    // -- GROWTH CHART --
+    const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+    const gradGrowth = ctxGrowth.createLinearGradient(0, 0, 0, 300);
+    gradGrowth.addColorStop(0, 'rgba(67, 56, 202, 0.2)');
+    gradGrowth.addColorStop(1, 'rgba(67, 56, 202, 0)');
+
+    const growthChart = new Chart(ctxGrowth, {
+        type: 'line',
+        data: {
+            labels: labels.length > 1 ? labels : ['Jan', 'Feb', 'Mar'], // Fallback
+            datasets: [{
+                label: 'Fee Collection',
+                data: dataPoints.length > 1 ? dataPoints : [0, 0, 0],
+                borderColor: '#4338ca', // Primary
+                backgroundColor: gradGrowth,
+                borderWidth: 3,
+                pointBackgroundColor: '#ffffff',
+                pointBorderColor: '#4338ca',
+                pointBorderWidth: 2,
+                pointRadius: isSmallScreen ? 3 : 5,
+                pointHoverRadius: isSmallScreen ? 5 : 7,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    backgroundColor: '#1f2937',
+                    padding: 12,
+                    cornerRadius: 8,
+                    titleFont: { family: 'Nunito', size: isSmallScreen ? 11 : 13 },
+                    bodyFont: { family: 'Nunito', size: isSmallScreen ? 12 : 14, weight: 'bold' },
+                    callbacks: { label: (c) => '₹ ' + c.parsed.y.toLocaleString() }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: '#f3f4f6', borderDash: [5, 5] },
+                    border: { display: false },
+                    ticks: { font: { size: isSmallScreen ? 10 : 12 } }
+                },
+                x: {
+                    grid: { display: false },
+                    border: { display: false },
+                    ticks: { font: { size: isSmallScreen ? 10 : 12 } }
+                }
+            },
+            animation: {
+                y: { duration: 2000, easing: 'easeOutQuart' }
+            }
+        }
+    });
+
+    // -- STATUS DOUGHNUT --
+    const ctxStatus = document.getElementById('statusChart').getContext('2d');
+    const statusChart = new Chart(ctxStatus, {
+        type: 'doughnut',
+        data: {
+            labels: ['Paid', 'Pending'],
+            datasets: [{
+                data: [paid, pending],
+                backgroundColor: ['#0d9488', '#ef4444'], // Teal, Red
+                borderWidth: 0,
+                hoverOffset: 10
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '75%',
+            plugins: {
+                legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20, font: { family: 'Nunito', size: 12 } } }
+            },
+            animation: {
+                animateScale: true,
+                animateRotate: true
+            }
+        }
+    });
+
+    const ctxAttendance = document.getElementById('attendanceChart').getContext('2d');
+    const attendanceLabels = <%- JSON.stringify(typeof attendanceLabels !== 'undefined' ? attendanceLabels : ['Mon','Tue','Wed','Thu','Fri','Sat']) %>;
+    const attendanceHours = <%- JSON.stringify(typeof attendanceHours !== 'undefined' ? attendanceHours : [4,5,3,6,5,4]) %>;
+    const attendancePresence = <%- JSON.stringify(typeof attendancePresence !== 'undefined' ? attendancePresence : [1,1,1,1,1,1]) %>;
+    const attendanceChart = new Chart(ctxAttendance, {
+        type: 'bar',
+        data: {
+            labels: attendanceLabels,
+            datasets: [{
+                label: 'Hours Spent',
+                data: attendanceHours,
+                backgroundColor: '#8b5cf6',
+                borderRadius: 4,
+                barThickness: isSmallScreen ? 14 : 20
+            }, {
+                label: 'Class Attendance',
+                data: attendancePresence,
+                type: 'line',
+                borderColor: '#10b981',
+                borderWidth: 2,
+                pointBackgroundColor: '#10b981',
+                yAxisID: 'y1'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'top', align: 'end', labels: { boxWidth: 10, usePointStyle: true, font: { size: isSmallScreen ? 10 : 12 } } }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { display: false }, title: { display: true, text: 'Hours' } },
+                y1: { display: false, min: 0, max: 2 },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // ResizeObserver to ensure charts stay perfectly responsive to parent size
+    const growthChartEl = document.getElementById('growthChart');
+    const statusChartEl = document.getElementById('statusChart');
+    const attendanceChartEl = document.getElementById('attendanceChart');
+    const ro = new ResizeObserver(() => {
+      try { growthChart.resize(); } catch(e) {}
+      try { statusChart.resize(); } catch(e) {}
+      try { attendanceChart.resize(); } catch(e) {}
+    });
+    ro.observe(growthChartEl.parentElement);
+    ro.observe(statusChartEl.parentElement);
+    ro.observe(attendanceChartEl.parentElement);
+
+    function updateChartsForScreen(){
+      const small = window.innerWidth <= 480;
+      try {
+        growthChart.options.scales.x.ticks.font.size = small ? 10 : 12;
+        growthChart.options.scales.y.ticks.font.size = small ? 10 : 12;
+        growthChart.update('none');
+      } catch(e) {}
+      try {
+        statusChart.options.plugins.legend.labels.font.size = small ? 10 : 12;
+        statusChart.update('none');
+      } catch(e) {}
+      try {
+        attendanceChart.options.plugins.legend.labels.font.size = small ? 10 : 12;
+        attendanceChart.options.scales.x.ticks.font = { size: small ? 10 : 12 };
+        attendanceChart.options.scales.y.ticks = { font: { size: small ? 10 : 12 } };
+        attendanceChart.update('none');
+      } catch(e) {}
+    }
+    updateChartsForScreen();
+    window.addEventListener('resize', () => { growthChart.resize(); statusChart.resize(); attendanceChart.resize(); updateChartsForScreen(); });
+
+    // IntersectionObserver for smooth panel reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){ entry.target.classList.add('in-view'); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.panel').forEach(p => observer.observe(p));
+
+  </script>
+</body>
+</html>

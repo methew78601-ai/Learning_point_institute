@@ -1,0 +1,23 @@
+[
+  {
+    "username": "admin",
+    "role": "super_admin",
+    "email": "",
+    "passwordSalt": "2c3b0613ab3561e01b41d9e50e09d9aa",
+    "passwordHash": "1e2e934a45d710000f17a4030e51e1b5ddbeab20ad5fd55c45a34a7b192a633dd1893670874188a0679d69e47b1be0060dc17a295d461f121d57887133ca0782"
+  },
+  {
+    "username": "priyank",
+    "email": "prayankchauhan775@gmail.com",
+    "passwordSalt": "88d05928356da53a0622eea936243c97",
+    "passwordHash": "881f7ddd1f86dba77d3e8d3143995b8e1e90a66c5ecb4eae2edbb34f228534355b6d9cfd02c51aa54976757e8019dcff2ead722911bbeda429c1871b98895ecd",
+    "role": "super_admin"
+  },
+  {
+    "username": "priya",
+    "email": "priyachauhan7922@gmail.com",
+    "passwordSalt": "fc7956b1e24c00c07b70acaab476128a",
+    "passwordHash": "b0389659453037f9bcfb3b63c3448fd900807396cd1fd62f129ffbefad2fd19f2c925174b4146d44b228ac21391b123807d27a707c1aca8588a2f98cf999f44d",
+    "role": "super_admin"
+  }
+]

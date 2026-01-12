@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anime computers</title>
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <script src="/js/Script.js" defer></script>
+</head>
+
+<body>
+<!-- HEADER -->
+  <%- include('partials/Header') %>
+
+    
+  <main>
+    <section id="content-fundamentals" class="category-content active">
+      <div class="courses-grid">
+        <div class="course-card">
+          <h3>Intro to Computers</h3>
+          <p>Understand hardware, software, and systems.</p>
+        </div>
+        <div class="course-card">
+          <h3>Operating Systems</h3>
+          <p>Windows, Linux fundamentals and management.</p>
+        </div>
+        <div class="course-card">
+          <h3>Networking Basics</h3>
+          <p>IP, routers, protocols, and troubleshooting.</p>
+        </div>
+        <div class="course-card">
+          <h3>Digital Literacy</h3>
+          <p>Files, cloud, security, and productivity tools.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="content-programming" class="category-content">
+      <div class="courses-grid">
+        <div class="course-card">
+          <h3>Python Basics</h3>
+          <p>Syntax, control flow, and functions.</p>
+        </div>
+        <div class="course-card">
+          <h3>JavaScript Essentials</h3>
+          <p>DOM, events, and modern patterns.</p>
+        </div>
+        <div class="course-card">
+          <h3>C Programming</h3>
+          <p>Pointers, memory, and standard library.</p>
+        </div>
+        <div class="course-card">
+          <h3>Data Structures</h3>
+          <p>Lists, trees, maps, and complexity.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="content-accounting" class="category-content">
+      <div class="courses-grid">
+        <div class="course-card">
+          <h3>Financial Accounting</h3>
+          <p>Statements, ledgers, and principles.</p>
+        </div>
+        <div class="course-card">
+          <h3>Cost Accounting</h3>
+          <p>Budgeting, costing, and variance.</p>
+        </div>
+        <div class="course-card">
+          <h3>Tally Fundamentals</h3>
+          <p>Setup, vouchers, and reports.</p>
+        </div>
+        <div class="course-card">
+          <h3>Tax Basics</h3>
+          <p>GST, income tax, and compliance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="content-graphic" class="category-content">
+      <div class="courses-grid">
+        <div class="course-card">
+          <h3>Photoshop</h3>
+          <p>Retouching, compositing, and color.</p>
+        </div>
+        <div class="course-card">
+          <h3>Illustrator</h3>
+          <p>Vectors, shapes, and branding.</p>
+        </div>
+        <div class="course-card">
+          <h3>Canva</h3>
+          <p>Quick layouts and social graphics.</p>
+        </div>
+        <div class="course-card">
+          <h3>UI Basics</h3>
+          <p>Layout, hierarchy, and accessibility.</p>
+        </div>
+      </div>
+    </section>
+    <!-- slider -->
+    <div class="slider-container">
+      <div class="slider">
+
+        <!-- Slide 1 -->
+        <div class="slide active">
+          <img src="assets/img1.jpg" alt="Slide 1">
+
+          <div class="slide-content">
+            <h1>Computer Fundamentals Made Easy</h1>
+            <p>Start learning computer basics with simple lessons.</p>
+            <a href="#" class="start-btn">Start Learning</a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <img src="assets/img2.jpg" alt="Slide 2">
+
+          <div class="slide-content">
+            <h1>Learn Programming</h1>
+            <p>Beginner-friendly coding courses for all students.</p>
+            <a href="#" class="start-btn">Begin Coding</a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+          <img src="assets/img3.jpg" alt="Slide 3">
+
+          <div class="slide-content">
+            <h1>Master MS Office</h1>
+            <p>Start with Word, Excel, PowerPoint from scratch.</p>
+            <a href="#" class="start-btn">Start Training</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Navigation -->
+      <div class="nav prev" onclick="changeSlide(-1)">❮</div>
+      <div class="nav next" onclick="changeSlide(1)">❯</div>
+
+      <!-- Dots -->
+      <div class="dots"></div>
+    </div>
+
+    <!-- corses -->
+    <section class="Course">
+      <h1 class="course-heding">Most Popular Courses</h1>
+      <p class="Course-para">Join thousands of students in our top-rated courses designed by industry experts to give
+        you practical skills for today's job market.</p>
+    </section>
+    <section>
+      <div class="popular-grid">
+        <article class="popular-card">
+          <div class="popular-media">
+            <img src="assets/web developemt.jpg" alt="Full Stack Web Development">
+            <span class="popular-category">Programming</span>
+            <span class="popular-price">$899</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.9</span><span class="popular-stats">(1250
+                students)</span><span class="popular-duration">6 months</span></div>
+            <h3 class="popular-title">Full Stack Web Development</h3>
+            <p class="popular-desc">Master modern web development with HTML, CSS, JavaScript, React, Node.js, and
+              database management.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img2.jpg" alt="">
+              <div>
+                <div class="popular-name">Sarah Johnson</div>
+                <div class="popular-level">Beginner to Advanced</div>
+              </div>
+            </div>
+            <div class="popular-tags"><span>Live Projects</span><span>Job Assistance</span><span>Certificate</span>
+            </div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card">
+          <div class="popular-media">
+            <img src="assets/adobe.jpg" alt="Adobe Creative Suite Mastery">
+            <span class="popular-category">Graphic Design</span>
+            <span class="popular-price">$699</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.8</span><span class="popular-stats">(890
+                students)</span><span class="popular-duration">4 months</span></div>
+            <h3 class="popular-title">Adobe Creative Suite Mastery</h3>
+            <p class="popular-desc">Learn professional graphic design using Photoshop, Illustrator, and InDesign for
+              print and digital media.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img3.jpg" alt="">
+              <div>
+                <div class="popular-name">Michael Chen</div>
+                <div class="popular-level">Intermediate</div>
+              </div>
+            </div>
+            <div class="popular-tags"><span>Portfolio Building</span><span>Industry Projects</span><span>Software
+                License</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card">
+          <div class="popular-media">
+            <img src="assets/programming.jpg" alt="Python Programming & Data Science">
+            <span class="popular-category">Programming</span>
+            <span class="popular-price">$799</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.9</span><span class="popular-stats">(1100
+                students)</span><span class="popular-duration">5 months</span></div>
+            <h3 class="popular-title">Python Programming & Data Science</h3>
+            <p class="popular-desc">Master Python programming, data analysis, machine learning, and visualization with
+              hands-on projects.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img1.jpg" alt="">
+              <div>
+                <div class="popular-name">Dr. Emily Rodriguez</div>
+                <div class="popular-level">Beginner to Advanced</div>
+              </div>
+            </div>
+            <div class="popular-tags"><span>Real Data Projects</span><span>ML Algorithms</span><span>Industry
+                Certificate</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card">
+          <div class="popular-media">
+            <img src="assets/accounting.jpg" alt="Tally Prime & GST">
+            <span class="popular-category">Accounting</span>
+            <span class="popular-price">$499</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.7</span><span class="popular-stats">(720
+                students)</span><span class="popular-duration">3 months</span></div>
+            <h3 class="popular-title">Tally Prime & GST</h3>
+            <p class="popular-desc">Practical training in Tally Prime, voucher entries, ledgers, GST filing, and
+              compliance.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img2.jpg" alt="">
+              <div>
+                <div class="popular-name">Ravi Sharma</div>
+                <div class="popular-level">Beginner</div>
+              </div>
+            </div>
+            <div class="popular-tags"><span>Practical Sessions</span><span>GST Basics</span><span>Reports</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card">
+          <div class="popular-media">
+            <img src="assets/fundamental.jpg" alt="UI/UX Design Fundamentals">
+            <span class="popular-category">Graphic Design</span>
+            <span class="popular-price">$599</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.8</span><span class="popular-stats">(950
+                students)</span><span class="popular-duration">4 months</span></div>
+            <h3 class="popular-title">UI/UX Design Fundamentals</h3>
+            <p class="popular-desc">Learn layout, hierarchy, accessibility, wireframing, and prototyping for modern
+              interfaces.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img3.jpg" alt="">
+              <div>
+                <div class="popular-name">Anita Kapoor</div>
+                <div class="popular-level">Beginner</div>
+              </div>
+            </div>
+            <div class="popular-tags"><span>Case Studies</span><span>Design Systems</span><span>Portfolio</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card">
+          <div class="popular-media">
+            <img src="assets/e.jpg" alt="Advanced Excel & Power BI">
+            <span class="popular-category">Fundamentals</span>
+            <span class="popular-price">$549</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.8</span><span class="popular-stats">(880
+                students)</span><span class="popular-duration">4 months</span></div>
+            <h3 class="popular-title">Advanced Excel & Power BI</h3>
+            <p class="popular-desc">Data cleaning, pivot tables, dashboards, and business intelligence with Power BI.
+            </p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img1.jpg" alt="">
+              <div>
+                <div class="popular-name">Neha Verma</div>
+                <div class="popular-level">Intermediate</div>
+              </div>
+            </div>
+            <div class="popular-tags"><span>Dashboards</span><span>Analytics</span><span>Certification</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+        <a href="/course"><button class="popular_course_btn">View All Courses</button></a>
+      </div>
+    </section>
+    <br><br>
+
+    <section class="testimonials" aria-labelledby="testimonials-title">
+      <h2 id="testimonials-title" class="testimonials-title">What Our Students Say</h2>
+      <p class="testimonials-subtitle">Real stories from learners who advanced their skills and careers with us.</p>
+
+      <div class="testimonial-grid">
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <img class="testimonial-avatar" src="assets/img1.jpg" alt="Avatar of Rahul Mehta">
+            <div>
+              <div class="testimonial-name">Rahul Mehta</div>
+              <div class="testimonial-role">Web Development Graduate</div>
+            </div>
+          </div>
+          <div class="testimonial-rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i
+              class="fa fa-star-half-o"></i>
+            <span>4.5</span>
+          </div>
+          <p class="testimonial-quote">The Full Stack course was practical and engaging. The projects and mentorship
+            helped me land my first developer job.</p>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <img class="testimonial-avatar" src="assets/img2.jpg" alt="Avatar of Neha Verma">
+            <div>
+              <div class="testimonial-name">Neha Verma</div>
+              <div class="testimonial-role">Data Science Learner</div>
+            </div>
+          </div>
+          <div class="testimonial-rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i
+              class="fa fa-star"></i>
+            <span>5.0</span>
+          </div>
+          <p class="testimonial-quote">I loved the Python and ML modules. Clear explanations, hands-on assignments, and
+            awesome support from instructors.</p>
+        </article>
+
+        <article class="testimonial-card">
+          <div class="testimonial-header">
+            <img class="testimonial-avatar" src="assets/img3.jpg" alt="Avatar of Michael Chen">
+            <div>
+              <div class="testimonial-name">Michael Chen</div>
+              <div class="testimonial-role">Graphic Design Student</div>
+            </div>
+          </div>
+          <div class="testimonial-rating">
+            <i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i
+              class="fa fa-star-o"></i>
+            <span>4.0</span>
+          </div>
+          <p class="testimonial-quote">The Adobe suite course was fantastic. I built a solid portfolio and gained
+            confidence for client work.</p>
+        </article>
+      </div>
+    </section>
+</main>
+    <!-- footer -->
+    
+ <!-- FOOTER -->
+  <%- include('partials/Footer') %>
+  
+
+</body>
+
+</html>

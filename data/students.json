@@ -1,0 +1,33 @@
+[
+  {
+    "name": "priyank chauhan",
+    "regNumber": "3",
+    "dob": "2000-03-08",
+    "courseName": "HTML",
+    "email": "prayankchauhan775@gmail.com",
+    "mobile": "9999999999",
+    "status": "Active",
+    "paidAmount": 1000,
+    "courseStatus": "active",
+    "courseDuration": "2 month",
+    "courseStartDate": "2026-01-01",
+    "courseEndDate": "2026-03-01",
+    "studyMaterials": [
+      {
+        "title": "HTML notes [cat:Notes][vis:1][desc:HTML basic][link:https://youtu.be/HcOc7P5BMi4?si=_Qh-af0ZizMArmDA]",
+        "url": "/uploads/1767451995311-Priya_Chauhan_CV.pdf"
+      }
+    ],
+    "certificatePath": "/uploads/1767452062841-Learning_Point_Color_Admit_Card.pdf",
+    "uploadedAt": "2026-01-03T14:54:22.843Z",
+    "notices": [
+      {
+        "date": "2026-01-03",
+        "title": "holiday",
+        "content": "today  is holiday"
+      }
+    ],
+    "pendingAmount": 1000,
+    "lastFeeRemark": "html"
+  }
+]

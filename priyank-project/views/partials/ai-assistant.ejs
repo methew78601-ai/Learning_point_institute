@@ -1,0 +1,46 @@
+<!-- AI Assistant Chat Widget -->
+<link rel="stylesheet" href="/css/ai-assistant.css">
+
+<!-- AI Assistant Button -->
+<button id="aiAssistantButton" class="ai-assistant-button" aria-label="Open AI Assistant">
+    <i class="fas fa-robot"></i>
+</button>
+
+<!-- Chat Container -->
+<div id="aiAssistant" class="ai-assistant-container">
+    <div class="ai-assistant-header">
+        <h3>AI Assistant</h3>
+        <button id="closeChat" class="close-button" aria-label="Close chat">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+    
+    <div id="chatMessages" class="chat-messages">
+        <!-- Messages will be added here dynamically -->
+    </div>
+    
+    <div class="chat-input-container">
+        <div class="typing-indicator" id="typingIndicator">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <div class="input-wrapper">
+            <input 
+                type="text" 
+                id="userInput" 
+                placeholder="Type your message..." 
+                aria-label="Type your message"
+            >
+            <button id="sendButton" class="send-button" aria-label="Send message">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Load Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- AI Assistant JavaScript -->
+<script src="/js/ai-assistant.js"></script>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Certificate</title>
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="icon" href="/assets/centre-logo-PNG.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    main {
+      max-width: 700px;
+      margin: 24px auto;
+      padding: 20px;
+    }
+    @media (max-width: 768px) {
+      main {
+        padding: 16px;
+        margin: 16px auto;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+    @media (max-width: 480px) {
+      main {
+        padding: 12px;
+        margin: 12px auto;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      .input-box {
+        padding: 10px;
+      }
+      .input-box input {
+        font-size: 14px;
+      }
+      .popular-cta {
+        padding: 12px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <%- include('partials/Header') %>
+
+  <main style="max-width:700px;margin:24px auto;padding:20px;">
+    <h1 style="margin-bottom:12px;">Upload Student Certificate</h1>
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div class="alert"><%= error %></div>
+    <% } %>
+    <form method="POST" action="/admin/upload" enctype="multipart/form-data" style="display:flex;flex-direction:column;gap:12px;">
+      <label>Student Name</label>
+      <div class="input-box">
+        <i class="fa-solid fa-user"></i>
+        <input type="text" name="name" placeholder="Full name" required>
+      </div>
+
+      <label>Registration Number</label>
+      <div class="input-box">
+        <i class="fa-solid fa-id-card"></i>
+        <input type="text" name="regNumber" placeholder="REG12345" required>
+      </div>
+
+      <label>Date of Birth</label>
+      <div class="input-box">
+        <i class="fa-solid fa-cake-candles"></i>
+        <input type="date" name="dob" required>
+      </div>
+
+      <label>Email</label>
+      <div class="input-box">
+        <i class="fa-solid fa-envelope"></i>
+        <input type="email" name="email" placeholder="student@example.com" required>
+      </div>
+
+      <label>Certificate File</label>
+      <div class="input-box">
+        <i class="fa-solid fa-file"></i>
+        <input type="file" name="certificate" accept=".pdf,.jpg,.jpeg,.png" required>
+      </div>
+
+      <button type="submit" class="popular-cta">Upload</button>
+    </form>
+  </main>
+
+  <%- include('partials/Footer') %>
+</body>
+</html>
+

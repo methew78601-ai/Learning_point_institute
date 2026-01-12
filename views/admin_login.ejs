@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Learning Point Computer Institute</title>
+  <link rel="icon" href="/assets/centre-logo-PNG.png" type="image/png">
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    @media (max-width: 768px) {
+      .admin-login-container {
+        padding: 16px;
+      }
+      .admin-login-card {
+        padding: 30px 24px;
+      }
+      .admin-login-title {
+        font-size: 24px;
+      }
+    }
+    @media (max-width: 480px) {
+      .admin-login-container {
+        padding: 12px;
+      }
+      .admin-login-card {
+        padding: 24px 20px;
+      }
+      .admin-login-title {
+        font-size: 22px;
+      }
+      .admin-back-btn {
+        top: 16px;
+        left: 16px;
+        font-size: 16px;
+      }
+      .admin-input-group {
+        margin-bottom: 16px;
+      }
+      .admin-input {
+        padding: 10px 12px 10px 40px;
+        font-size: 14px;
+      }
+      .admin-login-btn {
+        padding: 12px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body class="admin-body">
+
+  <div class="admin-login-container">
+    <div class="admin-login-card">
+      <a href="/" class="admin-back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+      
+      <div class="admin-login-title">Admin Login</div>
+      <p class="admin-login-subtitle">Sign in to manage certificates</p>
+      
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div style="color: #e03131; background: #fff0f0; padding: 10px; border-radius: 8px; margin-bottom: 20px; font-size: 14px;">
+          <i class="fa-solid fa-circle-exclamation"></i> <%= error %>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/admin/login" id="adminLoginForm">
+        <div class="admin-input-group">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" name="username" class="admin-input" placeholder="Username" required>
+        </div>
+
+        <div class="admin-input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" name="password" class="admin-input" placeholder="Password" required>
+        </div>
+
+        <button type="submit" class="admin-login-btn" id="adminLoginBtn">
+          <span class="btn-text">Login <i class="fa-solid fa-arrow-right"></i></span>
+          <span class="btn-loader" style="display: none;">
+            <i class="fa-solid fa-spinner fa-spin"></i> Logging in...
+          </span>
+        </button>
+      </form>
+      <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+          const btn = document.getElementById('adminLoginBtn');
+          const btnText = btn.querySelector('.btn-text');
+          const btnLoader = btn.querySelector('.btn-loader');
+          btn.disabled = true;
+          btnText.style.display = 'none';
+          btnLoader.style.display = 'inline-flex';
+          btn.style.opacity = '0.7';
+          btn.style.cursor = 'not-allowed';
+        });
+      </script>
+
+      <div class="admin-footer">
+        © 2026 Learning Point Computer Institute. All rights reserved.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

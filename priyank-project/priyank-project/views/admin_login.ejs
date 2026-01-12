@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Anime</title>
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-login-container">
+    <div class="admin-login-card">
+      <a href="/" class="admin-back-btn"><i class="fa-solid fa-arrow-left"></i> Back</a>
+      
+      <div class="admin-login-title">Admin Login</div>
+      <p class="admin-login-subtitle">Sign in to manage certificates</p>
+      
+      <% if (typeof error !== 'undefined' && error) { %>
+        <div style="color: #e03131; background: #fff0f0; padding: 10px; border-radius: 8px; margin-bottom: 20px; font-size: 14px;">
+          <i class="fa-solid fa-circle-exclamation"></i> <%= error %>
+        </div>
+      <% } %>
+
+      <form method="POST" action="/admin/login">
+        <div class="admin-input-group">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" name="username" class="admin-input" placeholder="Username" required>
+        </div>
+
+        <div class="admin-input-group">
+          <i class="fa-solid fa-lock"></i>
+          <input type="password" name="password" class="admin-input" placeholder="Password" required>
+        </div>
+
+        <button type="submit" class="admin-login-btn">
+          Login <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="admin-footer">
+        © 2025 Anime. All rights reserved.
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

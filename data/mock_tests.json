@@ -1,0 +1,112 @@
+[
+  {
+    "id": "TEST-1767496589177",
+    "name": "HTML`",
+    "duration": 60,
+    "totalMarks": 100,
+    "questions": [
+      {
+        "id": "1767496577522",
+        "type": "mcq",
+        "text": "html",
+        "marks": "1",
+        "options": [
+          "hhh",
+          "hhhh"
+        ],
+        "correctAnswer": "hhh"
+      }
+    ],
+    "assignedTo": "all",
+    "assignedValue": null,
+    "createdAt": "2026-01-04T03:16:29.178Z"
+  },
+  {
+    "id": "TEST-1767521319840",
+    "name": "HTML`",
+    "duration": 60,
+    "totalMarks": 100,
+    "questions": [
+      {
+        "id": "1767521295730",
+        "type": "mcq",
+        "text": "html",
+        "marks": "1",
+        "options": [
+          "html",
+          "htmll"
+        ],
+        "correctAnswer": "html"
+      }
+    ],
+    "assignedTo": "all",
+    "assignedValue": null,
+    "createdAt": "2026-01-04T10:08:39.840Z"
+  },
+  {
+    "id": "TEST-1767522040283",
+    "name": "HTML`",
+    "duration": 60,
+    "totalMarks": 100,
+    "questions": [
+      {
+        "id": "1767522020272",
+        "type": "mcq",
+        "text": "full form",
+        "marks": "1",
+        "options": [
+          "full",
+          "form"
+        ],
+        "correctAnswer": "form"
+      }
+    ],
+    "assignedTo": "all",
+    "assignedValue": null,
+    "createdAt": "2026-01-04T10:20:40.283Z"
+  },
+  {
+    "id": "TEST-1767679716046",
+    "name": "computer",
+    "duration": 2,
+    "totalMarks": 2,
+    "questions": [
+      {
+        "id": "1767679669159",
+        "type": "mcq",
+        "text": "what is full form of html",
+        "marks": "1",
+        "options": [
+          "hyper text markup language ",
+          "hyper transfer markup language"
+        ],
+        "correctAnswer": "hyper text markup language "
+      }
+    ],
+    "assignedTo": "all",
+    "assignedValue": null,
+    "createdAt": "2026-01-06T06:08:36.046Z"
+  },
+  {
+    "id": "TEST-1767682729200",
+    "name": "csc",
+    "duration": 2,
+    "totalMarks": 2,
+    "questions": [
+      {
+        "id": "1767682672438",
+        "type": "mcq",
+        "text": "cfvgbh",
+        "marks": "1",
+        "options": [
+          "lll",
+          "llll"
+        ],
+        "correctAnswer": "lll"
+      }
+    ],
+    "assignedTo": "all",
+    "assignedValue": null,
+    "createdAt": "2026-01-06T06:58:49.200Z"
+  }
+]

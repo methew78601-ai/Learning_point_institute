@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Anime</title>
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+  <!-- Dashboard Header -->
+  <header class="dashboard-header">
+    <div class="dashboard-title">
+      <i class="fa-solid fa-shield-halved" style="color: #7b2cff;"></i> Admin Dashboard
+      <p style="font-size: 16px; margin-left: 15px; display: inline-block; color: #555;">Welcome, <%= typeof adminUser !== 'undefined' ? adminUser : "Admin" %></p>
+    </div>
+    <div class="dashboard-actions">
+      <a href="/admin/manage" class="btn-upload" style="background:#10b981;">
+        <i class="fa-solid fa-users-gear"></i> Manage Admins
+      </a>
+      <a href="/admin/upload" class="btn-upload">
+        <i class="fa-solid fa-cloud-arrow-up"></i> Upload Certificate
+      </a>
+      <a href="/admin/logout" class="btn-logout">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+      <a href="/admin/login" class="btn-logout" style="background: transparent; border: 1px solid #ddd;">
+         <i class="fa-solid fa-arrow-left"></i> Back
+       </a>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+    
+    <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+      <h2 style="font-weight: 600; color: #333;">Student Records</h2>
+      <span style="background: #e0e7ff; color: #7b2cff; padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 14px;">
+        Total Records: <%= total %>
+      </span>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title">Registered Students</div>
+      </div>
+      
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Registration No</th>
+              <th>Email</th>
+              <th>DOB</th>
+              <th>Certificate</th>
+              <th>Uploaded Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% (students || []).forEach(s => { %>
+              <tr>
+                <td>
+                  <div style="font-weight: 500; color: #333;"><%= s.name %></div>
+                </td>
+                <td><%= s.regNumber %></td>
+                <td><%= s.email %></td>
+                <td><%= s.dob %></td>
+                <td>
+                  <% if (s.certificatePath) { %>
+                    <a href="<%= s.certificatePath %>" target="_blank" class="view-link">
+                      <i class="fa-solid fa-eye"></i> View
+                    </a>
+                  <% } else { %>
+                    <span style="color: #aaa;">Pending</span>
+                  <% } %>
+                </td>
+                <td><%= s.uploadedAt || '-' %></td>
+                <td>
+                  <form method="POST" action="/admin/delete" onsubmit="return confirm('Are you sure you want to delete this record?');">
+                    <input type="hidden" name="regNumber" value="<%= s.regNumber %>">
+                    <button type="submit" class="btn-delete">
+                      <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+            <% if ((students || []).length === 0) { %>
+              <tr>
+                <td colspan="7" style="text-align: center; padding: 40px; color: #888;">
+                  <i class="fa-solid fa-folder-open" style="font-size: 30px; margin-bottom: 10px; display: block;"></i>
+                  No records found.
+                </td>
+              </tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-footer">
+      © 2025 Anime. All rights reserved.
+    </div>
+  </div>
+
+</body>
+</html>

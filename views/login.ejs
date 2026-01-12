@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Ganga Academy</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <link rel="icon" href="/assets/centre-logo-PNG.png" type="image/png">
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="/css/Style.css">
+    <style>
+      .error-msg {
+        color: #e03131;
+        background: #fff0f0;
+        padding: 12px 16px;
+        border-radius: 10px;
+        margin: 16px 0;
+        font-size: 14px;
+        font-weight: 600;
+        border: 1px solid #ffc9c9;
+        text-align: center;
+      }
+      
+      /* Login Page Animation */
+      .login-container {
+        animation: fadeInUp 0.6s ease-out;
+      }
+      
+      .login-card {
+        animation: slideIn 0.8s ease-out;
+      }
+      
+      .form-area {
+        animation: fadeIn 1s ease-out;
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      
+      .input-box {
+        transition: all 0.3s ease;
+      }
+      
+      .input-box:focus-within {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(123, 44, 255, 0.15);
+      }
+      
+      .signin-btn {
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+      
+      .signin-btn::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        transform: translate(-50%, -50%);
+        transition: width 0.6s, height 0.6s;
+      }
+      
+      .signin-btn:hover::before {
+        width: 300px;
+        height: 300px;
+      }
+      
+      .signin-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(123, 44, 255, 0.4);
+      }
+    </style>
+</head>
+
+<body>
+
+<%- include('partials/Header') %>
+
+<section class="hero">
+    <h1>Welcome Back</h1>
+    <p>Login to access your dashboard</p>
+</section>
+
+<section class="login-container">
+    <div class="login-card" style="max-width: 500px; width: 100%;">
+
+        <div class="tabs">
+            <button class="tab-btn active">👤 Student Login</button>
+            <a href="/admin/login" class="tab-btn">🛡️ Admin Login</a>
+        </div>
+
+        <!-- ✅ STUDENT LOGIN FORM START -->
+        <form class="form-area" method="POST" action="/student/check">
+
+            <div class="form-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+
+            <h2>Student Dashboard</h2>
+            <p class="subtitle">Login using Registration Number & DOB</p>
+
+            <!-- REG NUMBER -->
+            <label>Registration Number</label>
+            <div class="input-box">
+                <i class="fa-solid fa-id-card"></i>
+                <input
+                    type="text"
+                    name="regNumber"
+                    placeholder="Enter Registration Number"
+                    required>
+            </div>
+
+            <!-- DOB -->
+            <label>Date of Birth</label>
+            <div class="input-box">
+                <i class="fa-solid fa-calendar"></i>
+                <input
+                    type="date"
+                    name="dob"
+                    required>
+            </div>
+
+            <!-- ERROR -->
+            <% if (error) { %>
+                <p class="error-msg"><%= error %></p>
+            <% } %>
+
+            <!-- SUBMIT -->
+            <button type="submit" class="signin-btn">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+            </button>
+
+            <div style="text-align:center; margin-top:20px; padding-top:20px; border-top:1px solid #eee;">
+              <p style="color:#666; font-size:14px; margin-bottom:12px;">Don't have an account?</p>
+              <a href="/register" class="link-btn" style="display:inline-block; padding:12px 24px; background:linear-gradient(90deg, #a000ff, #5a00ff); color:#fff; border-radius:10px; text-decoration:none; font-weight:600; transition:all 0.3s ease;">
+                <i class="fa-solid fa-user-plus"></i> Register Now
+              </a>
+            </div>
+
+        </form>
+        <!-- ✅ STUDENT LOGIN FORM END -->
+
+    </div>
+</section>
+
+<%- include('partials/Footer') %>
+
+<script src="/js/Script.js"></script>
+</body>
+</html>

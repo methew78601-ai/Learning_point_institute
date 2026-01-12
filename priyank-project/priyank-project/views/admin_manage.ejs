@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Admins - Anime</title>
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="admin-body">
+
+  <header class="dashboard-header">
+    <div class="dashboard-title">
+      <i class="fa-solid fa-users-gear" style="color:#7b2cff;"></i>
+      Manage Admins
+      <p style="font-size: 14px; margin-left: 10px; color:#555;">
+        Signed in as <strong><%= currentAdmin %></strong>
+      </p>
+    </div>
+    <div class="dashboard-actions">
+      <a href="/admin/dashboard" class="btn-logout">
+        <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+      </a>
+      <a href="/admin/logout" class="btn-logout">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout
+      </a>
+    </div>
+  </header>
+
+  <div class="dashboard-container">
+    <div class="table-card" style="margin-bottom:24px;">
+      <div class="table-header">
+        <div class="table-title">Add New Admin</div>
+      </div>
+      <div style="padding:20px;">
+        <form method="POST" action="/admin/manage/add" style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
+          <div style="flex:1 1 200px;">
+            <label for="username" style="font-size:14px;font-weight:600;color:#444;">Username</label>
+            <input id="username" type="text" name="username" placeholder="Admin username" required class="admin-input" style="margin-top:4px;width:100%;">
+          </div>
+          <div style="flex:1 1 200px;">
+            <label for="password" style="font-size:14px;font-weight:600;color:#444;">Password</label>
+            <input id="password" type="password" name="password" placeholder="Password" required class="admin-input" style="margin-top:4px;width:100%;">
+          </div>
+          <button type="submit" class="admin-login-btn" style="flex:0 0 auto;min-width:160px;">
+            <i class="fa-solid fa-user-plus"></i> Add Admin
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-header">
+        <div class="table-title">Existing Admins</div>
+      </div>
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Username</th>
+              <th>Role</th>
+              <th style="width:140px;">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% (admins || []).forEach(a => { %>
+              <tr>
+                <td><%= a.username %></td>
+                <td>
+                  <% if (a.username === currentAdmin) { %>
+                    <span style="color:#0a9f4f;font-weight:600;">Current Admin</span>
+                  <% } else { %>
+                    <span style="color:#555;">Admin</span>
+                  <% } %>
+                </td>
+                <td>
+                  <% if (a.username !== currentAdmin) { %>
+                    <form method="POST" action="/admin/manage/delete" style="display:inline;" onsubmit="return confirm('Delete admin <%= a.username %>?');">
+                      <input type="hidden" name="username" value="<%= a.username %>">
+                      <button type="submit" class="btn-delete">
+                        <i class="fa-solid fa-user-minus"></i> Delete
+                      </button>
+                    </form>
+                  <% } else { %>
+                    <span style="color:#aaa;">(You)</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="admin-footer">
+      © 2025 Anime. Admin management.
+    </div>
+  </div>
+
+</body>
+</html>
+
+

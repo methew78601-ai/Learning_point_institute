@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Admins - Learning Point Computer Institute</title>
+   <link rel="icon" href="/assets/centre-logo-PNG.png" type="image/png">
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #222;
+    }
+
+    .breadcrumb {
+      font-size: 12px;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      background: #e0e7ff;
+      color: #7b2cff;
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #eef0f6;
+      background: #fff;
+      color: #333;
+      font-weight: 700;
+    }
+
+    .tab-btn.active {
+      background: #6a00ff;
+      color: #fff;
+      border-color: #6a00ff;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .info {
+      background: #fff;
+      border: 1px solid #eef0f6;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .info .label {
+      font-size: 12px;
+      color: #777;
+    }
+
+    .info .value {
+      font-size: 18px;
+      font-weight: 800;
+      color: #222;
+    }
+
+    .fees-preview {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .error-text {
+      color: #e03131;
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      border: 1px solid #6a00ff;
+      background: #6a00ff;
+      color: #fff;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .status-paid {
+      background: #e6ffed;
+      color: #0a9f4f;
+    }
+
+    .status-partial {
+      background: #fff6e6;
+      color: #b26b00;
+    }
+
+    .status-unpaid {
+      background: #ffe8e8;
+      color: #b51f1f;
+    }
+
+    .help {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    .control-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .control-grid .info {
+      background: #fff;
+    }
+
+    /* Materials UI */
+    .materials-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: flex-end;
+      margin-bottom: 12px;
+    }
+
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .material-card {
+      background: #fff;
+      border: 1px solid #eef0f6;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .material-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .material-title {
+      font-weight: 800;
+      color: #333;
+    }
+
+    .material-meta {
+      font-size: 12px;
+      color: #666;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .material-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .badge-new {
+      background: #e0e7ff;
+      color: #2a146a;
+    }
+
+    .badge-hidden {
+      background: #ffe8e8;
+      color: #b51f1f;
+    }
+
+    .badge-cat {
+      background: #f0ecff;
+      color: #6a00ff;
+    }
+
+    @media (max-width: 960px) {
+      .materials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .materials-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .student-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: #fff;
+      border: 1px solid #eef0f6;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      margin-top: 16px;
+    }
+
+    .student-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6a00ff, #9a4dff);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    .student-meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+
+    .meta-item {
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .meta-item .label {
+      font-size: 12px;
+      color: #777;
+    }
+
+    .meta-item .value {
+      font-size: 16px;
+      font-weight: 800;
+      color: #222;
+    }
+
+    .badge-status {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge-active {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .badge-completed {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .analytics-card {
+      background: #fff;
+      border: 1px solid #eef0f6;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #eee;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6a00ff, #9a4dff);
+      width: 0%;
+      transition: width .6s ease;
+    }
+
+    .split-bar {
+      height: 10px;
+      display: flex;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #eee;
+    }
+
+    .split-paid {
+      background: #10b981;
+    }
+
+    .split-pending {
+      background: #ef4444;
+    }
+
+    /* Fees History Mobile Cards */
+    .fees-history-mobile {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .fees-history-card {
+      background: #fff;
+      border: 1px solid #eef0f6;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    .fees-history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .fees-history-date {
+      font-size: 0.85rem;
+      color: #666;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .fees-history-amount {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #10b981;
+    }
+    .fees-history-body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fees-history-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.875rem;
+    }
+    .fees-history-label {
+      color: #666;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .fees-history-value {
+      color: #333;
+      font-weight: 600;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    @media (max-width: 1024px) {
+      .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 16px 20px;
+      }
+      .dashboard-actions {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .table-card {
+        margin-top: 16px;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .materials-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+      .fees-preview {
+        grid-template-columns: 1fr;
+      }
+      form[style*="grid-template-columns"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .dashboard-container {
+        padding: 0 16px;
+        margin: 20px auto;
+      }
+      .dashboard-header {
+        padding: 12px 16px;
+      }
+      .dashboard-title {
+        font-size: 20px;
+      }
+      .table-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+      }
+      .table-title {
+        font-size: 16px;
+      }
+      .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .admin-table {
+        min-width: 600px;
+      }
+      .admin-table th,
+      .admin-table td {
+        padding: 12px 16px;
+        font-size: 13px;
+      }
+      .student-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+      .student-summary {
+        flex-direction: column;
+        text-align: center;
+      }
+      .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .tab-row {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+        padding-bottom: 8px;
+      }
+      .tab-btn {
+        white-space: nowrap;
+        font-size: 13px;
+        padding: 8px 12px;
+      }
+      .materials-grid {
+        grid-template-columns: 1fr;
+      }
+      .materials-header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .form-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+      .fees-preview {
+        grid-template-columns: 1fr;
+      }
+      .fees-simple-form {
+        grid-template-columns: 1fr !important;
+      }
+      .fees-payment-form {
+        grid-template-columns: 1fr !important;
+      }
+      .fees-simple-form > div:last-child,
+      .fees-payment-form > div:last-child {
+        grid-column: 1 !important;
+      }
+      .fees-update-type-wrapper {
+        grid-template-columns: 1fr !important;
+      }
+      .fees-history-table {
+        display: none;
+      }
+      .fees-history-mobile {
+        display: flex;
+      }
+      #addAdminModal {
+        padding: 16px;
+      }
+      #addAdminModal .table-card {
+        width: 100%;
+        max-width: 100%;
+      }
+      .btn-primary-blue,
+      .btn-danger,
+      .btn-success,
+      .btn-secondary,
+      .admin-login-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+    @media (max-width: 480px) {
+      .dashboard-container {
+        padding: 0 12px;
+        margin: 16px auto;
+      }
+      .dashboard-header {
+        padding: 10px 12px;
+      }
+      .dashboard-title {
+        font-size: 18px;
+      }
+      .dashboard-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+      .btn-logout,
+      .btn-upload {
+        width: 100%;
+        justify-content: center;
+      }
+      .table-header {
+        padding: 12px;
+      }
+      .table-title {
+        font-size: 14px;
+      }
+      .admin-table {
+        min-width: 500px;
+      }
+      .admin-table th,
+      .admin-table td {
+        padding: 10px 12px;
+        font-size: 12px;
+      }
+      .student-meta {
+        grid-template-columns: 1fr;
+      }
+      .meta-item {
+        padding: 10px;
+      }
+      .meta-item .value {
+        font-size: 14px;
+      }
+      .student-avatar {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+      }
+      .page-title {
+        font-size: 18px;
+      }
+      .breadcrumb {
+        font-size: 11px;
+      }
+      .tab-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .info {
+        padding: 10px;
+      }
+      .info .value {
+        font-size: 16px;
+      }
+      .form-group label {
+        font-size: 12px;
+      }
+      .admin-input {
+        padding: 10px 12px;
+        font-size: 14px;
+      }
+      .materials-grid {
+        grid-template-columns: 1fr;
+      }
+      .material-card {
+        padding: 10px;
+      }
+      .material-actions {
+        flex-direction: column;
+        gap: 6px;
+      }
+      .material-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+      .control-grid {
+        grid-template-columns: 1fr;
+      }
+      .fees-preview {
+        grid-template-columns: 1fr;
+      }
+      .analytics-card {
+        padding: 12px;
+      }
+      .progress-bar,
+      .split-bar {
+        height: 8px;
+      }
+      #addAdminModal {
+        padding: 12px;
+      }
+      #addAdminModal .table-card {
+        padding: 0;
+      }
+      #addAdminModal .table-header {
+        padding: 12px;
+      }
+      #addAdminModal form {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body class="admin-body">
+  <% const __role=(typeof adminRole !=='undefined' ? adminRole : 'admin' ); %>
+
+    <header class="dashboard-header">
+      <div class="dashboard-title">
+        <i class="fa-solid fa-users-gear" style="color:#7b2cff;"></i>
+        Manage Admins
+        <p style="font-size: 14px; margin-left: 10px; color:#555;">
+          Signed in as <strong>
+            <%= currentAdmin || adminUser %>
+          </strong>
+        </p>
+      </div>
+      <div class="dashboard-actions">
+        <a href="/admin/dashboard" class="btn-logout">
+          <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+        <a href="/admin/logout" class="btn-logout">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </a>
+      </div>
+    </header>
+
+    <div class="dashboard-container">
+      <div class="table-card">
+        <div class="table-header" style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="table-title">Existing Admins</div>
+          <% if (__role==='super_admin' ) { %>
+            <button id="openAddAdminModal" class="btn-primary-blue" style="min-width:140px;">
+              <i class="fa-solid fa-user-plus"></i> Add Admin
+            </button>
+            <% } %>
+        </div>
+        <div class="table-responsive">
+          <table class="admin-table" id="adminsTable">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th style="width:260px;">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% (admins || []).forEach(a=> { %>
+                <tr>
+                  <td>
+                    <%= a.username %>
+                  </td>
+                  <td>
+                    <% const role=(a.role || 'admin' ); %>
+                      <% if(role==='pending' ) { %>
+                        <span style="color:#e03131; font-weight:bold; display: flex; align-items: center; gap: 8px;">
+                          <i class="fa-solid fa-clock"></i> Pending Approval
+                        </span>
+                        <% } else { %>
+                          <span style="color:#555;">
+                            <%= role==='super_admin' ? 'Super Admin' : 'Admin' %>
+                          </span>
+                          <% } %>
+                            <% if (a.username===currentAdmin) { %>
+                              <span style="color:#0a9f4f;font-weight:600;margin-left:8px;">(You)</span>
+                              <% } %>
+                  </td>
+                  <td style="display:flex;gap:8px;align-items:center;">
+                    <% if (__role==='super_admin' ) { %>
+                      <% if (a.username !==currentAdmin) { %>
+                        <% if ((a.role || 'admin' )==='pending' ) { %>
+                          <button class="btn-success js-approve" data-username="<%= a.username %>"><i
+                              class="fa-solid fa-check"></i> Approve</button>
+                          <button class="btn-secondary js-reject" data-username="<%= a.username %>"><i
+                              class="fa-solid fa-xmark"></i> Reject</button>
+                          <% } %>
+                            <button class="btn-danger js-delete" data-username="<%= a.username %>"><i
+                                class="fa-solid fa-user-minus"></i> Delete</button>
+                            <% } else { %>
+                              <span style="color:#777;">No Access</span>
+                              <% } %>
+                                <% } else { %>
+                                  <span style="color:#777;">No Access</span>
+                                  <% } %>
+                  </td>
+                </tr>
+                <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <% if (__role==='super_admin' ) { %>
+        <div id="addAdminModal"
+          style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.35); align-items:center; justify-content:center; z-index:1000;">
+          <div class="table-card" style="max-width:520px; width:92%; padding:0;">
+            <div class="table-header" style="display:flex; justify-content:space-between; align-items:center;">
+              <div class="table-title">Add Admin</div>
+              <button id="closeAddAdminModal" class="btn-secondary" style="min-width:80px;"><i
+                  class="fa-solid fa-xmark"></i> Close</button>
+            </div>
+            <div style="padding:20px;">
+              <form id="addAdminForm" style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                <div style="grid-column:1 / -1;">
+                  <label>Full Name</label>
+                  <input class="admin-input" type="text" name="username" required>
+                </div>
+                <div>
+                  <label>Email</label>
+                  <input class="admin-input" type="email" name="email">
+                </div>
+                <div>
+                  <label>Password</label>
+                  <input class="admin-input" type="password" name="password" required>
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <label>Role</label>
+                  <select class="admin-input" name="role">
+                    <option value="admin">Admin</option>
+                    <option value="super_admin">Super Admin</option>
+                  </select>
+                </div>
+                <div style="grid-column:1 / -1; display:flex; justify-content:flex-end; gap:8px;">
+                  <button type="submit" class="btn-primary-blue"><i class="fa-solid fa-user-plus"></i> Add
+                    Admin</button>
+                </div>
+                <div id="addAdminError" style="grid-column:1 / -1; color:#e03131; font-weight:600;"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <% } %>
+
+          <div class="admin-footer">
+            © 2026 Learning Point Computer Institute. Admin management.
+          </div>
+    </div>
+
+    <!-- STUDENT FULL EDIT PANEL -->
+    <div class="dashboard-container">
+      <div class="table-card" style="margin-top:24px;">
+        <div class="table-header">
+          <div class="table-title"><i class="fa-solid fa-user-plus" style="color:#7b2cff;"></i> Add New Student</div>
+        </div>
+        <div style="padding:20px;">
+          <form method="POST" action="/admin/manage/student/add"
+            style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:flex-end;">
+            <div>
+              <label style="font-size:14px;font-weight:600;color:#444;">Name</label>
+              <input type="text" name="name" class="admin-input" required>
+            </div>
+            <div>
+              <label style="font-size:14px;font-weight:600;color:#444;">Registration Number</label>
+              <input type="text" name="regNumber" class="admin-input" placeholder="Auto if blank">
+            </div>
+            <div>
+              <label style="font-size:14px;font-weight:600;color:#444;">DOB</label>
+              <input type="date" name="dob" class="admin-input">
+            </div>
+            <div>
+              <label style="font-size:14px;font-weight:600;color:#444;">Email</label>
+              <input type="email" name="email" class="admin-input">
+            </div>
+            <div>
+              <label style="font-size:14px;font-weight:600;color:#444;">Course Name</label>
+              <input type="text" name="courseName" class="admin-input">
+            </div>
+            <div style="grid-column:1 / -1; display:flex; justify-content:flex-end;">
+              <button type="submit" class="admin-login-btn"><i class="fa-solid fa-floppy-disk"></i> Save
+                Student</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="table-card" style="margin-top:16px;">
+        <div class="table-header">
+          <div class="table-title"><i class="fa-solid fa-user-minus" style="color:#e03131;"></i> Remove Student</div>
+        </div>
+        <div style="padding:20px;">
+          <form method="POST" action="/admin/manage/student/remove"
+            style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
+            <div style="flex:1 1 220px;">
+              <label style="font-size:14px;font-weight:600;color:#444;">Registration Number</label>
+              <input type="text" name="regNumber" class="admin-input" placeholder="LPCI..." required>
+            </div>
+            <button type="submit" class="btn-delete" style="flex:0 0 auto;min-width:140px;"
+              onclick="return confirm('Delete this student?');">
+              <i class="fa-solid fa-user-minus"></i> Delete
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="table-card" style="margin-top:24px;">
+        <div class="table-header">
+          <div class="table-title"><i class="fa-solid fa-user-graduate"></i> Student Search & Edit</div>
+        </div>
+        <div style="padding:20px;">
+          <form method="POST" action="/admin/student/search"
+            style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;">
+            <div style="flex:1 1 220px;">
+              <label for="searchReg" style="font-size:14px;font-weight:600;color:#444;">Registration Number</label>
+              <input id="searchReg" type="text" name="registrationNumber" value="<%= searchReg || '' %>"
+                placeholder="Enter registration number" class="admin-input" style="margin-top:4px;width:100%;" required>
+            </div>
+            <button type="submit" class="admin-login-btn" style="flex:0 0 auto;min-width:140px;">
+              <i class="fa-solid fa-magnifying-glass"></i> Search
+            </button>
+            <% if (error) { %>
+              <span style="color:#e03131;font-weight:600;">Student not found with this Registration Number</span>
+              <% } %>
+          </form>
+        </div>
+      </div>
+
+      <% if (student) { const totalFees=Number(student.totalFees || 0); const paidAmount=Number(student.paidAmount ||
+        0); const pendingAmount=Number(student.pendingAmount ?? Math.max(totalFees - paidAmount, 0)); const
+        feesHistory=Array.isArray(student.feesHistory) ? student.feesHistory : []; const
+        materials=Array.isArray(student.studyMaterials) ? student.studyMaterials : []; const
+        notices=Array.isArray(student.notices) ? student.notices : []; const initials=(String(student.name || ''
+        ).trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2) || 'ST').toUpperCase();
+        const statusLabel = ((student.courseStatus||'').toLowerCase()==='completed') ? 'Completed' : 'Active';
+        const statusClass = ((student.courseStatus||'').toLowerCase()==='completed') ? 'badge-status badge-completed' :
+        'badge-status badge-active';
+        %>
+        <div class="table-card" style="margin-top:16px;">
+          <div class="table-header">
+            <div class="page-header">
+              <div>
+                <div class="breadcrumb"><i class="fa-solid fa-angle-right"></i> Dashboard <i
+                    class="fa-solid fa-angle-right"></i> Students <i class="fa-solid fa-angle-right"></i> Student
+                  Profile</div>
+                <div class="page-title"><i class="fa-solid fa-id-card-clip" style="color:#7b2cff;"></i>
+                  <%= student.name %> — <%= student.regNumber %>
+                </div>
+              </div>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <a href="/admin/dashboard" class="btn-logout"><i class="fa-solid fa-arrow-left"></i> Back to
+                  Dashboard</a>
+                <span class="pill">Admin Access</span>
+              </div>
+            </div>
+          </div>
+          <div style="padding:0 20px 20px;">
+            <div class="student-summary">
+              <div class="student-avatar">
+                <%= initials %>
+              </div>
+              <div class="student-meta">
+                <div class="meta-item">
+                  <div class="label">Name</div>
+                  <div class="value">
+                    <%= student.name %>
+                  </div>
+                </div>
+                <div class="meta-item">
+                  <div class="label">Registration</div>
+                  <div class="value">
+                    <%= student.regNumber %>
+                  </div>
+                </div>
+                <div class="meta-item">
+                  <div class="label">Course</div>
+                  <div class="value">
+                    <%= student.courseName || 'N/A' %>
+                  </div>
+                </div>
+                <div class="meta-item">
+                  <div class="label">Status</div>
+                  <div class="value"><span class="<%= statusClass %>">
+                      <%= statusLabel %>
+                    </span></div>
+                </div>
+              </div>
+            </div>
+            <div class="analytics-grid">
+              <div class="analytics-card">
+                <% const startDate=new Date(student.courseStartDate || new Date()); const now=new Date(); const
+                  months=parseInt(student.courseDuration) || 6; const diffDays=Math.ceil(Math.abs(now - startDate) /
+                  (1000*60*60*24)); const totalDays=months * 30; let progressPercent=Math.min(Math.round((diffDays /
+                  totalDays) * 100), 100); if (isNaN(progressPercent)) progressPercent=0; %>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div style="font-weight:800;">Course Progress</div>
+                    <span class="pill">
+                      <%= progressPercent %>%
+                    </span>
+                  </div>
+                  <div class="progress-bar">
+                    <div class="progress-fill" style="width:<%= progressPercent %>%"></div>
+                  </div>
+                  <div style="font-size:12px; color:#666; margin-top:6px;">Display only</div>
+              </div>
+              <div class="analytics-card">
+                <% const tot=totalFees || (paidAmount + pendingAmount); const paidPct=tot ? Math.round((paidAmount /
+                  tot) * 100) : (paidAmount>0?100:0);
+                  const pendPct = tot ? (100 - paidPct) : (paidAmount>0?0:100);
+                  %>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <div style="font-weight:800;">Fees Overview</div>
+                    <span class="pill">Paid <%= paidPct %>% • Pending <%= pendPct %>%</span>
+                  </div>
+                  <div class="split-bar">
+                    <div class="split-paid" style="width:<%= paidPct %>%"></div>
+                    <div class="split-pending" style="width:<%= pendPct %>%"></div>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; margin-top:8px; font-weight:800;">
+                    <span style="color:#166534;">₹<%= paidAmount %> Paid</span>
+                    <span style="color:#991b1b;">₹<%= pendingAmount %> Pending</span>
+                  </div>
+                  <div style="font-size:12px; color:#666; margin-top:6px;">Display only • No auto math</div>
+              </div>
+            </div>
+            <div class="tab-row">
+              <button class="tab-btn active" data-tab="profile">Profile</button>
+              <button class="tab-btn" data-tab="fees">Fees</button>
+              <button class="tab-btn" data-tab="course">Course</button>
+              <button class="tab-btn" data-tab="materials">Study Material</button>
+              <button class="tab-btn" data-tab="certificate">Certificate</button>
+              <button class="tab-btn" data-tab="notices">Notices</button>
+            </div>
+
+            <!-- PROFILE -->
+            <div class="tab-panel active" id="tab-profile"
+              style="border:1px solid #eee;border-radius:12px;padding:16px;background:#fff;">
+              <form method="POST" action="/admin/manage/student/update" class="grid-2">
+                <input type="hidden" name="regNumber" value="<%= student.regNumber %>">
+                <div>
+                  <label>Name</label>
+                  <input class="admin-input" type="text" name="name" value="<%= student.name || '' %>">
+                </div>
+                <div>
+                  <label>Registration Number</label>
+                  <input class="admin-input" type="text" value="<%= student.regNumber %>" readonly>
+                </div>
+                <div>
+                  <label>DOB</label>
+                  <input class="admin-input" type="date" name="dob" value="<%= student.dob || '' %>">
+                </div>
+                <div>
+                  <label>Email</label>
+                  <input class="admin-input" type="email" name="email" value="<%= student.email || '' %>">
+                </div>
+                <div>
+                  <label>Course Name</label>
+                  <input class="admin-input" type="text" name="courseName" value="<%= student.courseName || '' %>">
+                </div>
+                <div>
+                  <label>Course Status</label>
+                  <select class="admin-input" name="courseStatus">
+                    <option value="">N/A</option>
+                    <option value="active" <%=(student.courseStatus||'').toLowerCase()==='active' ? 'selected' : '' %>
+                      >Active</option>
+                    <option value="completed" <%=(student.courseStatus||'').toLowerCase()==='completed' ? 'selected'
+                      : '' %>>Completed</option>
+                  </select>
+                </div>
+                <div style="grid-column:1 / -1; display:flex; gap:8px; justify-content:flex-end;">
+                  <button type="submit" class="admin-login-btn"><i class="fa-solid fa-floppy-disk"></i> Save
+                    Profile</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- FEES -->
+            <div class="tab-panel" id="tab-fees"
+              style="border:1px solid #eee;border-radius:12px;padding:16px;background:#fff;"
+              data-total="<%= totalFees %>" data-paid="<%= paidAmount %>" data-pending="<%= pendingAmount %>">
+              <div class="info" style="margin-bottom:12px;">
+                <div style="font-weight:800; margin-bottom:6px;">Manual Fees Entry</div>
+                <form method="POST" action="/admin/manage/student/fees/save-simple" class="fees-simple-form"
+                  style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:flex-end;">
+                  <input type="hidden" name="regNumber" value="<%= student.regNumber %>">
+                  <div><label>Paid Amount</label><input class="admin-input" type="number" name="paidAmount" min="0"
+                      step="1" value="<%= paidAmount %>"></div>
+                  <div><label>Pending Amount</label><input class="admin-input" type="number" name="pendingAmount"
+                      min="0" step="1" value="<%= pendingAmount %>"></div>
+                  <div><label>Remarks</label><input class="admin-input" type="text" name="remark"
+                      placeholder="Optional"></div>
+                  <div style="grid-column:1 / -1; display:flex; justify-content:flex-end;"><button type="submit"
+                      class="admin-login-btn"><i class="fa-solid fa-floppy-disk"></i> Save Fees</button></div>
+                </form>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px;">
+                <div class="info">
+                  <div class="label">Total</div>
+                  <div class="value">₹<%= totalFees %>
+                  </div>
+                </div>
+                <div class="info">
+                  <div class="label">Paid</div>
+                  <div class="value">₹<%= paidAmount %>
+                  </div>
+                </div>
+                <div class="info">
+                  <div class="label">Pending</div>
+                  <div class="value" style="color:#e03131;">₹<%= pendingAmount %>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-bottom:10px;">
+                <% const __status=paidAmount===0 ? 'unpaid' : (pendingAmount===0 ? 'paid' : 'partial' ); %>
+                  <% const __cls=__status==='paid' ? 'status-badge status-paid' : (__status==='unpaid'
+                    ? 'status-badge status-unpaid' : 'status-badge status-partial' ); %>
+                    <span id="feesStatus" class="<%= __cls %>">
+                      <%= __status==='paid' ? 'Paid' : (__status==='unpaid' ? 'Unpaid' : 'Partial' ) %>
+                    </span>
+              </div>
+              <div class="fees-preview">
+                <div class="info">
+                  <div class="label">New Paid</div>
+                  <div id="newPaid" class="value">₹<%= paidAmount %>
+                  </div>
+                </div>
+                <div class="info">
+                  <div class="label">New Pending</div>
+                  <div id="newPending" class="value" style="color:#e03131;">₹<%= pendingAmount %>
+                  </div>
+                </div>
+                <div class="info">
+                  <div id="feesError" class="error-text"></div>
+                </div>
+              </div>
+              <div class="fees-update-type-wrapper"
+                style="margin-top:12px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; align-items:end;">
+                <div>
+                  <label>Fees Update Type</label>
+                  <select id="feesUpdateType" class="admin-input">
+                    <option value="add-payment">Add Payment (Paid)</option>
+                    <option value="set-total">Set Total Fees</option>
+                    <option value="set-pending">Set Pending Amount</option>
+                    <option value="adjust-manual">Adjust Manually (Advanced)</option>
+                  </select>
+                  <div id="feesTypeHelp" class="help">Adds a payment to current paid amount</div>
+                </div>
+                <div></div>
+              </div>
+              <div class="control-grid">
+                <div class="info">
+                  <label>Enter Total Fees</label>
+                  <input id="totalEdit" class="admin-input" type="number" min="0" step="1" disabled>
+                  <div class="help">Set base total fees; paid/pending adjust accordingly</div>
+                </div>
+                <div class="info">
+                  <label>Enter Paid Amount</label>
+                  <input id="paidEdit" class="admin-input" type="number" min="0" step="1" disabled>
+                  <div class="help">New paid must not exceed total</div>
+                </div>
+                <div class="info">
+                  <label>Enter Pending Amount</label>
+                  <input id="pendingEdit" class="admin-input" type="number" min="0" step="1" disabled>
+                  <div class="help">Pending must not exceed total</div>
+                </div>
+              </div>
+              <form id="feesForm" method="POST" action="/admin/manage/student/fees/add" class="fees-payment-form"
+                style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:flex-end; margin-top:12px;">
+                <input type="hidden" name="regNumber" value="<%= student.regNumber %>">
+                <div>
+                  <label>Date</label>
+                  <input class="admin-input" type="date" name="date" value="">
+                </div>
+                <div>
+                  <label>Enter New Payment Amount</label>
+                  <input id="paymentAmount" class="admin-input" type="number" name="amount" min="0" step="1">
+                </div>
+                <div>
+                  <label>Mode</label>
+                  <select class="admin-input" name="mode">
+                    <option value="Cash">Cash</option>
+                    <option value="UPI">UPI</option>
+                    <option value="Bank">Bank</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Remark</label>
+                  <input id="remarkInput" class="admin-input" type="text" name="remark" placeholder="Optional">
+                </div>
+                <div style="grid-column:1 / -1; display:flex; justify-content:flex-end;">
+                  <button id="savePaymentBtn" type="submit" class="admin-login-btn"><i
+                      class="fa-solid fa-floppy-disk"></i> Save Payment</button>
+                </div>
+              </form>
+              <div class="table-responsive fees-history-wrapper" style="margin-top:12px;">
+                <!-- Mobile Card View for Fees History -->
+                <div class="fees-history-mobile" style="display: none;">
+                  <% (feesHistory || []).slice().reverse().forEach(f=> {
+                    const __r = String(f.remark || '');
+                    const __admin = (__r.includes('Admin:') ? __r.split('Admin:')[1] : '').split('-')[0].trim();
+                  %>
+                    <div class="fees-history-card">
+                      <div class="fees-history-header">
+                        <div class="fees-history-date"><i class="fa-solid fa-calendar"></i> <%= f.date %></div>
+                        <div class="fees-history-amount">₹<%= f.amount %></div>
+                      </div>
+                      <div class="fees-history-body">
+                        <div class="fees-history-row">
+                          <span class="fees-history-label"><i class="fa-solid fa-credit-card"></i> Mode:</span>
+                          <span class="fees-history-value"><%= f.mode %></span>
+                        </div>
+                        <% if(f.remark) { %>
+                        <div class="fees-history-row">
+                          <span class="fees-history-label"><i class="fa-solid fa-comment"></i> Remark:</span>
+                          <span class="fees-history-value"><%= f.remark %></span>
+                        </div>
+                        <% } %>
+                        <div class="fees-history-row">
+                          <span class="fees-history-label"><i class="fa-solid fa-user-shield"></i> Admin:</span>
+                          <span class="fees-history-value"><%= __admin || (currentAdmin || adminUser || '' ) %></span>
+                        </div>
+                      </div>
+                    </div>
+                  <% }) %>
+                  <% if ((feesHistory || []).length===0) { %>
+                    <div style="text-align:center; padding: 40px; color: #777;">
+                      <i class="fa-solid fa-inbox" style="font-size: 3rem; margin-bottom: 12px; opacity: 0.3;"></i>
+                      <div>No payments yet</div>
+                    </div>
+                  <% } %>
+                </div>
+                
+                <!-- Desktop Table View -->
+                <table class="admin-table fees-history-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Amount</th>
+                      <th>Mode</th>
+                      <th>Remark</th>
+                      <th>Admin</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% (feesHistory || []).slice().reverse().forEach(f=> {
+                      const __r = String(f.remark || '');
+                      const __admin = (__r.includes('Admin:') ? __r.split('Admin:')[1] : '').split('-')[0].trim();
+                      %>
+                      <tr>
+                        <td>
+                          <%= f.date %>
+                        </td>
+                        <td>₹<%= f.amount %>
+                        </td>
+                        <td>
+                          <%= f.mode %>
+                        </td>
+                        <td>
+                          <%= f.remark %>
+                        </td>
+                        <td>
+                          <%= __admin || (currentAdmin || adminUser || '' ) %>
+                        </td>
+                      </tr>
+                      <% }) %>
+                        <% if ((feesHistory || []).length===0) { %>
+                          <tr>
+                            <td colspan="5" style="text-align:center;color:#777;">No payments yet</td>
+                          </tr>
+                          <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- COURSE -->
+            <div class="tab-panel" id="tab-course"
+              style="border:1px solid #eee;border-radius:12px;padding:16px;background:#fff;">
+              <form method="POST" action="/admin/manage/student/update"
+                style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;">
+                <input type="hidden" name="regNumber" value="<%= student.regNumber %>">
+                <div>
+                  <label>Course Duration</label>
+                  <input class="admin-input" type="text" name="courseDuration"
+                    value="<%= student.courseDuration || '' %>">
+                </div>
+                <div>
+                  <label>Start Date</label>
+                  <input class="admin-input" type="date" name="courseStartDate"
+                    value="<%= student.courseStartDate || '' %>">
+                </div>
+                <div>
+                  <label>End Date</label>
+                  <input class="admin-input" type="date" name="courseEndDate"
+                    value="<%= student.courseEndDate || '' %>">
+                </div>
+                <div>
+                  <label>Status</label>
+                  <select class="admin-input" name="courseStatus">
+                    <option value="">N/A</option>
+                    <option value="active" <%=(student.courseStatus||'').toLowerCase()==='active' ? 'selected' : '' %>
+                      >Active</option>
+                    <option value="completed" <%=(student.courseStatus||'').toLowerCase()==='completed' ? 'selected'
+                      : '' %>>Completed</option>
+                  </select>
+                </div>
+                <div style="grid-column:1 / -1; display:flex; gap:8px; justify-content:flex-end;">
+                  <button type="submit" class="admin-login-btn"><i class="fa-solid fa-floppy-disk"></i> Save
+                    Course</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- MATERIALS -->
+            <div class="tab-panel" id="tab-materials"
+              style="border:1px solid #eee;border-radius:12px;padding:16px;background:#fff;">
+              <div class="materials-header">
+                <form id="materialsFilterForm" onsubmit="return false;"
+                  style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+                  <div>
+                    <label>Search Title</label>
+                    <input id="materialsSearch" class="admin-input" type="text" placeholder="Type to search">
+                  </div>
+                  <div>
+                    <label>Category</label>
+                    <select id="materialsCategory" class="admin-input">
+                      <option value="">All</option>
+                      <option value="Notes">Notes</option>
+                      <option value="Assignment">Assignment</option>
+                      <option value="Practice">Practice</option>
+                      <option value="Exam Prep">Exam Prep</option>
+                    </select>
+                  </div>
+                  <span class="pill">Use upload form to add new material</span>
+                </form>
+              </div>
+              <form id="materialUploadForm" method="POST" action="/admin/manage/student/material/upload"
+                enctype="multipart/form-data"
+                style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:flex-end;margin-bottom:12px;">
+                <input type="hidden" name="regNumber" value="<%= student.regNumber %>">
+                <div>
+                  <label>Title</label>
+                  <input id="matTitle" class="admin-input" type="text" name="title" placeholder="Title" required>
+                </div>
+                <div>
+                  <label>Description</label>
+                  <input id="matDesc" class="admin-input" type="text" placeholder="Optional description">
+                </div>
+                <div>
+                  <label>Category</label>
+                  <select id="matCategory" class="admin-input">
+                    <option value="Notes">Notes</option>
+                    <option value="Assignment">Assignment</option>
+                    <option value="Practice">Practice</option>
+                    <option value="Exam Prep">Exam Prep</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Visibility</label>
+                  <select id="matVis" class="admin-input">
+                    <option value="1">Visible</option>
+                    <option value="0">Hidden</option>
+                  </select>
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <label>File / External Link</label>
+                  <input class="admin-input" type="file" name="material" accept=".pdf,.doc,.docx,.ppt,.pptx,.zip">
+                  <input id="matLink" class="admin-input" type="url" placeholder="Optional: YouTube/Drive link">
+                </div>
+                <div style="grid-column:1 / -1; display:flex; justify-content:flex-end;">
+                  <button type="submit" class="admin-login-btn"><i class="fa-solid fa-upload"></i> Upload
+                    Material</button>
+                </div>
+              </form>
+              <% const nowISO=new Date().toISOString(); function extIcon(url) { const e=String(url || ''
+                ).split('.').pop().toLowerCase(); if (['pdf'].includes(e)) return 'fa-file-pdf' ; if
+                (['doc','docx'].includes(e)) return 'fa-file-word' ; if (['ppt','pptx'].includes(e))
+                return 'fa-file-powerpoint' ; if (['zip'].includes(e)) return 'fa-file-zipper' ; return 'fa-file' ; } %>
+                <div class="materials-grid" id="materialsGrid">
+                  <% (materials || []).forEach((m, i)=> {
+                    const titleRaw = String(m.title || '');
+                    const catMatch = titleRaw.match(/\[cat:([^\]]+)\]/i);
+                    const visMatch = titleRaw.match(/\[vis:(\d)\]/i);
+                    const linkMatch = titleRaw.match(/\[link:(https?:[^\]]+)\]/i);
+                    const descMatch = titleRaw.match(/\[desc:([^\]]+)\]/i);
+                    const cat = catMatch ? catMatch[1] : 'General';
+                    const vis = visMatch ? (visMatch[1] === '1') : true;
+                    const link = linkMatch ? linkMatch[1] : '';
+                    const desc = descMatch ? descMatch[1] : '';
+                    const icon = extIcon(m.url);
+                    const isNew = (m.uploadedAt || nowISO).slice(0,10) === nowISO.slice(0,10);
+                    %>
+                    <div class="material-card" data-title="<%= titleRaw.toLowerCase() %>"
+                      data-cat="<%= cat.toLowerCase() %>">
+                      <div class="material-top">
+                        <div class="material-title"><i class="fa-solid <%= icon %>" style="color:#6a00ff;"></i>
+                          <%= titleRaw.replace(/\[.*?\]/g,'').trim() %>
+                        </div>
+                        <div class="material-meta">
+                          <span class="badge badge-cat">
+                            <%= cat %>
+                          </span>
+                          <% if (isNew) { %><span class="badge badge-new">New</span>
+                            <% } %>
+                              <% if (!vis) { %><span class="badge badge-hidden">Hidden</span>
+                                <% } %>
+                        </div>
+                      </div>
+                      <div style="margin-top:6px; color:#555;">
+                        <%= desc || '' %>
+                      </div>
+                      <div class="material-actions">
+                        <a href="<%= m.url %>" target="_blank" class="btn btn primary"><i class="fa-solid fa-eye"></i>
+                          View</a>
+                        <a href="<%= m.url %>" download class="btn"><i class="fa-solid fa-download"></i> Download</a>
+                        <% if (link) { %><a href="<%= link %>" target="_blank" class="btn"><i
+                              class="fa-solid fa-link"></i> Open Link</a>
+                          <% } %>
+                            <form method="POST" action="/admin/manage/student/material/remove"
+                              onsubmit="return confirm('Remove material?');">
+                              <input type="hidden" name="regNumber" value="<%= student.regNumber %>">
+                              <input type="hidden" name="index" value="<%= i %>">
+                              <button type="submit" class="btn warn"><i class="fa-solid fa-trash"></i> Delete</button>
+                            </form>
+                      </div>
+                    </div>
+                    <% }) %>
+                      <% if ((materials || []).length===0) { %>
+                        <div class="empty animate-in" style="grid-column:1 / -1;"><i
+                            class="fa-solid fa-folder-open"></i>No study material</div>
+                        <% } %>
+                </div>
+            </div>
+
+            <!-- CERTIFICATE -->
+            <div class="tab-panel" id="tab-certificate"
+              style="border:1px solid #eee;border-radius:12px;padding:16px;background:#fff;">
+              <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+                <a href="/admin/upload" class="admin-login-btn" style="background:#6a00ff;"><i
+                    class="fa-solid fa-cloud-arrow-up"></i> Upload/Replace Certificate</a>
+                <form method="POST" action="/admin/manage/student/certificate/remove"
+                  onsubmit="return confirm('Remove certificate?');">
+                  <input type="hidden" name="regNumber" value="<%= student.regNumber %>">
+                  <button type="submit" class="btn-delete"><i class="fa-solid fa-trash"></i> Remove</button>
+                </form>
+              </div>
+              <% if (student.certificatePath) { %>
+                <% if (ext==='.pdf' ) { %>
+                  <iframe src="<%= student.certificatePath %>"
+                    style="width:100%;height:420px;border:0;border-radius:12px;"></iframe>
+                  <% } else { %>
+                    <img src="<%= student.certificatePath %>" alt="Certificate"
+                      style="width:100%;height:auto;border-radius:12px;">
+                    <% } %>
+                      <div style="margin-top:8px;color:#555;">Issued on: <%= student.uploadedAt || 'Unknown' %>
+                      </div>
+                      <% } else { %>
+                        <div style="text-align:center;color:#777;padding:10px;">No certificate uploaded</div>
+                        <% } %>
+            </div>
+
+            <!-- NOTICES -->
+            <div class="tab-panel" id="tab-notices"
+              style="border:1px solid #eee;border-radius:12px;padding:16px;background:#fff;">
+              <form method="POST" action="/admin/manage/notices/add"
+                style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:flex-end;margin-bottom:12px;">
+                <input type="hidden" name="regNumber" value="<%= student.regNumber %>">
+                <div>
+                  <label>Scope</label>
+                  <select class="admin-input" name="scope">
+                    <option value="student">Single Student</option>
+                    <option value="course">Course-wise</option>
+                    <option value="all">All Students</option>
+                  </select>
+                </div>
+                <div>
+                  <label>Course (if course-wise)</label>
+                  <input class="admin-input" type="text" name="courseName" value="<%= student.courseName || '' %>">
+                </div>
+                <div>
+                  <label>Date</label>
+                  <input class="admin-input" type="date" name="date">
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <label>Title</label>
+                  <input class="admin-input" type="text" name="title">
+                </div>
+                <div style="grid-column:1 / -1;">
+                  <label>Description</label>
+                  <textarea class="admin-input" name="content" rows="3"></textarea>
+                </div>
+                <div style="grid-column:1 / -1; display:flex; justify-content:flex-end;">
+                  <button type="submit" class="admin-login-btn"><i class="fa-solid fa-plus"></i> Add Notice</button>
+                </div>
+              </form>
+              <div class="table-responsive">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Title</th>
+                      <th>Description</th>
+                      <th style="width:120px;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <% (notices || []).forEach((n,i)=> { %>
+                      <tr>
+                        <td>
+                          <%= n.date %>
+                        </td>
+                        <td>
+                          <%= n.title %>
+                        </td>
+                        <td>
+                          <%= n.content %>
+                        </td>
+                        <td>
+                          <form method="POST" action="/admin/manage/notices/delete"
+                            onsubmit="return confirm('Delete notice?');">
+                            <input type="hidden" name="regNumber" value="<%= student.regNumber %>">
+                            <input type="hidden" name="index" value="<%= i %>">
+                            <button type="submit" class="btn-delete"><i class="fa-solid fa-trash"></i> Delete</button>
+                          </form>
+                        </td>
+                      </tr>
+                      <% }) %>
+                        <% if ((notices || []).length===0) { %>
+                          <tr>
+                            <td colspan="4" style="text-align:center;color:#777;">No notices</td>
+                          </tr>
+                          <% } %>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <% } %>
+    </div>
+
+    <script>
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabs.forEach(t => t.addEventListener('click', e => {
+        e.preventDefault();
+        tabs.forEach(b => b.classList.remove('active'));
+        t.classList.add('active');
+        const key = t.dataset.tab;
+        panels.forEach(p => p.classList.remove('active'));
+        const el = document.getElementById('tab-' + key);
+        if (el) el.classList.add('active');
+      }));
+      const feesPanel = document.getElementById('tab-fees');
+      const paymentInput = document.getElementById('paymentAmount');
+      const saveBtn = document.getElementById('savePaymentBtn');
+      const newPaidEl = document.getElementById('newPaid');
+      const newPendingEl = document.getElementById('newPending');
+      const feesErrorEl = document.getElementById('feesError');
+      const feesStatusEl = document.getElementById('feesStatus');
+      const remarkInput = document.getElementById('remarkInput');
+      const feesUpdateType = document.getElementById('feesUpdateType');
+      const feesTypeHelp = document.getElementById('feesTypeHelp');
+      const totalEdit = document.getElementById('totalEdit');
+      const paidEdit = document.getElementById('paidEdit');
+      const pendingEdit = document.getElementById('pendingEdit');
+      function updateFeesPreview() {
+        if (!feesPanel) return;
+        const total = Number(feesPanel.dataset.total || 0);
+        const paid = Number(feesPanel.dataset.paid || 0);
+        const pending = Math.max(total - paid, 0);
+        let nextPaid = paid;
+        let nextPending = pending;
+        const type = feesUpdateType?.value || 'add-payment';
+        feesErrorEl.textContent = '';
+        saveBtn.disabled = false;
+        if (type === 'add-payment') {
+          const amt = Math.max(Number(paymentInput?.value || 0), 0);
+          nextPaid = paid + amt;
+          nextPending = Math.max(total - nextPaid, 0);
+          if (amt > pending) { feesErrorEl.textContent = 'Entered amount exceeds pending'; saveBtn.disabled = true; }
+        } else if (type === 'set-total') {
+          const tot = Math.max(Number(totalEdit?.value || total), 0);
+          nextPaid = paid;
+          nextPending = Math.max(tot - nextPaid, 0);
+          if (nextPaid > tot) { feesErrorEl.textContent = 'Paid cannot exceed Total'; saveBtn.disabled = true; }
+        } else if (type === 'set-pending') {
+          const pen = Math.max(Number(pendingEdit?.value || pending), 0);
+          nextPending = pen;
+          const tot = Number(feesPanel.dataset.total || 0);
+          if (pen > tot) { feesErrorEl.textContent = 'Pending cannot exceed Total'; saveBtn.disabled = true; }
+          nextPaid = Math.max(tot - pen, 0);
+          if (nextPaid < paid) { feesErrorEl.textContent = 'Cannot reduce paid amount; increase Total instead'; saveBtn.disabled = true; }
+        } else if (type === 'adjust-manual') {
+          const tot = Math.max(Number(totalEdit?.value || total), 0);
+          const pEd = Math.max(Number(paidEdit?.value || paid), 0);
+          const penEd = Math.max(Number(pendingEdit?.value || Math.max(tot - pEd, 0)), 0);
+          if (pEd + penEd !== tot) { feesErrorEl.textContent = 'Paid + Pending must equal Total'; saveBtn.disabled = true; }
+          if (pEd > tot || penEd > tot) { feesErrorEl.textContent = 'Values cannot exceed Total'; saveBtn.disabled = true; }
+          if (pEd < paid) { feesErrorEl.textContent = 'Cannot reduce paid amount with current system'; saveBtn.disabled = true; }
+          nextPaid = pEd;
+          nextPending = penEd;
+        }
+        newPaidEl.textContent = '₹' + nextPaid;
+        newPendingEl.textContent = '₹' + nextPending;
+        if (feesStatusEl) {
+          const status = nextPaid === 0 ? 'unpaid' : (nextPending === 0 ? 'paid' : 'partial');
+          feesStatusEl.className = status === 'paid' ? 'status-badge status-paid' : (status === 'unpaid' ? 'status-badge status-unpaid' : 'status-badge status-partial');
+          feesStatusEl.textContent = status === 'paid' ? 'Paid' : (status === 'unpaid' ? 'Unpaid' : 'Partial');
+        }
+      }
+      if (paymentInput) paymentInput.addEventListener('input', updateFeesPreview);
+      [totalEdit, paidEdit, pendingEdit].forEach(el => el && el.addEventListener('input', updateFeesPreview));
+      window.addEventListener('DOMContentLoaded', updateFeesPreview);
+      const feesForm = document.getElementById('feesForm');
+      const STUDENT_REG = document.querySelector('input[name="regNumber"]')?.value || '';
+      if (feesForm) {
+        feesForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const type = feesUpdateType?.value || 'add-payment';
+          const total = Number(feesPanel.dataset.total || 0);
+          const paid = Number(feesPanel.dataset.paid || 0);
+          const pending = Math.max(total - paid, 0);
+          if (type === 'add-payment') {
+            if (!STUDENT_REG) { feesErrorEl.textContent = 'Student not loaded'; return; }
+            const amt = Math.max(Number(paymentInput?.value || 0), 0);
+            if (amt > pending) { feesErrorEl.textContent = 'Entered amount exceeds pending'; return; }
+            saveBtn.disabled = true;
+            if (remarkInput) {
+              const adminName = '<%= currentAdmin || adminUser || "" %>';
+              const base = (remarkInput.value || '').trim();
+              remarkInput.value = ('Admin: ' + adminName + (base ? (' - ' + base) : ''));
+            }
+            try {
+              const fd = new FormData(feesForm);
+              fd.set('regNumber', STUDENT_REG);
+              await fetch(feesForm.action, { method: 'POST', body: fd, redirect: 'follow' });
+            } catch { }
+            const nextPaid = paid + amt;
+            const nextPending = Math.max(total - nextPaid, 0);
+            feesPanel.dataset.paid = String(nextPaid);
+            document.querySelectorAll('#tab-fees .info .value')[1].textContent = '₹' + nextPaid;
+            document.querySelectorAll('#tab-fees .info .value')[2].textContent = '₹' + nextPending;
+            updateFeesPreview();
+            const tbody = document.querySelector('#tab-fees table.admin-table tbody');
+            if (tbody) {
+              const tr = document.createElement('tr');
+              const dateVal = feesForm.querySelector('input[name="date"]').value || new Date().toISOString().slice(0, 10);
+              const modeVal = feesForm.querySelector('[name="mode"]').value || 'Cash';
+              const remarkVal = remarkInput?.value || '';
+              tr.innerHTML = `<td>${dateVal}</td><td>₹${amt}</td><td>${modeVal}</td><td>${remarkVal}</td><td><%= currentAdmin || adminUser || "" %></td>`;
+              tbody.insertBefore(tr, tbody.firstChild);
+            }
+            paymentInput.value = '';
+            saveBtn.disabled = false;
+          } else if (type === 'set-total') {
+            if (!STUDENT_REG) { feesErrorEl.textContent = 'Student not loaded'; return; }
+            const tot = Math.max(Number(totalEdit?.value || total), 0);
+            if (paid > tot) { feesErrorEl.textContent = 'Paid cannot exceed Total'; return; }
+            const fd = new FormData();
+            fd.append('regNumber', STUDENT_REG);
+            fd.append('totalFees', String(tot));
+            await fetch('/admin/manage/student/fees/set-total', { method: 'POST', body: fd, redirect: 'follow' });
+            feesPanel.dataset.total = String(tot);
+            const nextPending = Math.max(tot - paid, 0);
+            document.querySelectorAll('#tab-fees .info .value')[0].textContent = '₹' + tot;
+            document.querySelectorAll('#tab-fees .info .value')[2].textContent = '₹' + nextPending;
+            updateFeesPreview();
+          } else if (type === 'set-pending') {
+            if (!STUDENT_REG) { feesErrorEl.textContent = 'Student not loaded'; return; }
+            const pen = Math.max(Number(pendingEdit?.value || pending), 0);
+            if (pen > total) { feesErrorEl.textContent = 'Pending cannot exceed Total'; return; }
+            const desiredPaid = Math.max(total - pen, 0);
+            const delta = desiredPaid - paid;
+            if (delta < 0) { feesErrorEl.textContent = 'Cannot reduce paid amount; increase Total instead'; return; }
+            if (delta === 0) { updateFeesPreview(); return; }
+            const fd = new FormData();
+            fd.append('regNumber', STUDENT_REG);
+            fd.append('date', feesForm.querySelector('input[name="date"]').value || new Date().toISOString().slice(0, 10));
+            fd.append('amount', String(delta));
+            fd.append('mode', feesForm.querySelector('[name="mode"]').value || 'Cash');
+            const adminName = '<%= currentAdmin || adminUser || "" %>';
+            fd.append('remark', 'Admin: ' + adminName + ' - Adjust to set pending');
+            await fetch('/admin/manage/student/fees/add', { method: 'POST', body: fd, redirect: 'follow' });
+            const nextPaid = paid + delta;
+            const nextPending = Math.max(total - nextPaid, 0);
+            feesPanel.dataset.paid = String(nextPaid);
+            document.querySelectorAll('#tab-fees .info .value')[1].textContent = '₹' + nextPaid;
+            document.querySelectorAll('#tab-fees .info .value')[2].textContent = '₹' + nextPending;
+            updateFeesPreview();
+          } else if (type === 'adjust-manual') {
+            if (!STUDENT_REG) { feesErrorEl.textContent = 'Student not loaded'; return; }
+            const tot = Math.max(Number(totalEdit?.value || total), 0);
+            const pEd = Math.max(Number(paidEdit?.value || paid), 0);
+            const penEd = Math.max(Number(pendingEdit?.value || Math.max(tot - pEd, 0)), 0);
+            if (pEd + penEd !== tot || pEd > tot || penEd > tot || pEd < paid) { feesErrorEl.textContent = 'Fix input values to satisfy validations'; return; }
+            if (tot !== total) {
+              const fdT = new FormData();
+              fdT.append('regNumber', STUDENT_REG);
+              fdT.append('totalFees', String(tot));
+              await fetch('/admin/manage/student/fees/set-total', { method: 'POST', body: fdT, redirect: 'follow' });
+              feesPanel.dataset.total = String(tot);
+              document.querySelectorAll('#tab-fees .info .value')[0].textContent = '₹' + tot;
+            }
+            const delta = pEd - paid;
+            if (delta > 0) {
+              const fdP = new FormData();
+              fdP.append('regNumber', STUDENT_REG);
+              fdP.append('date', feesForm.querySelector('input[name="date"]').value || new Date().toISOString().slice(0, 10));
+              fdP.append('amount', String(delta));
+              fdP.append('mode', feesForm.querySelector('[name="mode"]').value || 'Cash');
+              const adminName = '<%= currentAdmin || adminUser || "" %>';
+              fdP.append('remark', 'Admin: ' + adminName + ' - Manual adjust');
+              await fetch('/admin/manage/student/fees/add', { method: 'POST', body: fdP, redirect: 'follow' });
+              const tbody = document.querySelector('#tab-fees table.admin-table tbody');
+              if (tbody) {
+                const tr = document.createElement('tr');
+                const dateVal = fdP.get('date');
+                const modeVal = fdP.get('mode');
+                const remarkVal = fdP.get('remark');
+                tr.innerHTML = `<td>${dateVal}</td><td>₹${delta}</td><td>${modeVal}</td><td>${remarkVal}</td><td><%= currentAdmin || adminUser || "" %></td>`;
+                tbody.insertBefore(tr, tbody.firstChild);
+              }
+            }
+            feesPanel.dataset.paid = String(pEd);
+            document.querySelectorAll('#tab-fees .info .value')[1].textContent = '₹' + pEd;
+            document.querySelectorAll('#tab-fees .info .value')[2].textContent = '₹' + penEd;
+            updateFeesPreview();
+          }
+        });
+      }
+      function applyType() {
+        const type = feesUpdateType?.value || 'add-payment';
+        totalEdit.disabled = true; paidEdit.disabled = true; pendingEdit.disabled = true;
+        paymentInput.disabled = false;
+        if (type === 'add-payment') {
+          feesTypeHelp.textContent = 'Adds a payment to current paid amount';
+        } else if (type === 'set-total') {
+          totalEdit.disabled = false; paymentInput.disabled = true;
+          totalEdit.value = feesPanel.dataset.total || '';
+          feesTypeHelp.textContent = 'Set base total fees; pending recalculates automatically';
+        } else if (type === 'set-pending') {
+          pendingEdit.disabled = false; paymentInput.disabled = true;
+          pendingEdit.value = Math.max(Number(feesPanel.dataset.total || 0) - Number(feesPanel.dataset.paid || 0), 0);
+          feesTypeHelp.textContent = 'Set pending; paid increases to match';
+        } else if (type === 'adjust-manual') {
+          totalEdit.disabled = false; paidEdit.disabled = false; pendingEdit.disabled = false; paymentInput.disabled = true;
+          totalEdit.value = feesPanel.dataset.total || '';
+          paidEdit.value = feesPanel.dataset.paid || '';
+          pendingEdit.value = Math.max(Number(feesPanel.dataset.total || 0) - Number(feesPanel.dataset.paid || 0), 0);
+          feesTypeHelp.textContent = 'Manually set all values; validations must pass';
+        }
+        updateFeesPreview();
+      }
+      if (feesUpdateType) feesUpdateType.addEventListener('change', applyType);
+      window.addEventListener('DOMContentLoaded', applyType);
+      // Admin management modal + AJAX actions
+      const tableEl = document.getElementById('adminsTable');
+      const openAdd = document.getElementById('openAddAdminModal');
+      const modal = document.getElementById('addAdminModal');
+      const closeAdd = document.getElementById('closeAddAdminModal');
+      const addForm = document.getElementById('addAdminForm');
+      const addErr = document.getElementById('addAdminError');
+      if (openAdd && modal) {
+        openAdd.addEventListener('click', () => { modal.style.display = 'flex'; addErr.textContent = ''; });
+      }
+      if (closeAdd && modal) {
+        closeAdd.addEventListener('click', () => { modal.style.display = 'none'; });
+      }
+      if (addForm) {
+        addForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          addErr.textContent = '';
+          const fd = new FormData(addForm);
+          const body = Object.fromEntries(fd.entries());
+          try {
+            const res = await fetch('/admin/manage/api/add', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+            const data = await res.json();
+            if (!data.success) throw new Error(data.error || 'Failed to add admin');
+            modal.style.display = 'none';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${data.admin.username}</td><td><span style="color:#555;">${data.admin.role === 'super_admin' ? 'Super Admin' : 'Admin'}</span></td><td style="display:flex;gap:8px;align-items:center;"><button class="btn-danger js-delete" data-username="${data.admin.username}"><i class="fa-solid fa-user-minus"></i> Delete</button></td>`;
+            tableEl.querySelector('tbody').appendChild(tr);
+            bindRowActions();
+          } catch (err) {
+            addErr.textContent = String(err.message || err);
+          }
+        });
+      }
+      function bindRowActions() {
+        document.querySelectorAll('.js-delete').forEach(btn => {
+          btn.onclick = async () => {
+            const u = btn.dataset.username;
+            if (!confirm('Delete admin ' + u + '?')) return;
+            const res = await fetch('/admin/manage/api/delete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u }) });
+            const data = await res.json();
+            if (data.success) {
+              const row = btn.closest('tr'); if (row) row.remove();
+            } else { alert(data.error || 'Delete failed'); }
+          };
+        });
+        document.querySelectorAll('.js-approve').forEach(btn => {
+          btn.onclick = async () => {
+            const u = btn.dataset.username;
+            const res = await fetch('/admin/manage/api/approve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u }) });
+            const data = await res.json();
+            if (data.success) {
+              const row = btn.closest('tr');
+              if (row) {
+                row.children[1].innerHTML = '<span style="color:#555;">Admin</span>';
+                btn.remove(); const rej = row.querySelector('.js-reject'); if (rej) rej.remove();
+              }
+            } else { alert(data.error || 'Approve failed'); }
+          };
+        });
+        document.querySelectorAll('.js-reject').forEach(btn => {
+          btn.onclick = async () => {
+            const u = btn.dataset.username;
+            if (!confirm('Reject and remove ' + u + '?')) return;
+            const res = await fetch('/admin/manage/api/reject', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: u }) });
+            const data = await res.json();
+            if (data.success) { const row = btn.closest('tr'); if (row) row.remove(); }
+            else { alert(data.error || 'Reject failed'); }
+          };
+        });
+      }
+      bindRowActions();
+      // Materials filter & search
+      const materialsGrid = document.getElementById('materialsGrid');
+      const materialsSearch = document.getElementById('materialsSearch');
+      const materialsCategory = document.getElementById('materialsCategory');
+      function applyMaterialsFilter() {
+        const q = (materialsSearch?.value || '').trim().toLowerCase();
+        const cat = (materialsCategory?.value || '').toLowerCase();
+        if (!materialsGrid) return;
+        materialsGrid.querySelectorAll('.material-card').forEach(card => {
+          const title = card.dataset.title || '';
+          const c = card.dataset.cat || '';
+          const matchQ = !q || title.includes(q);
+          const matchC = !cat || c === cat;
+          card.style.display = (matchQ && matchC) ? '' : 'none';
+        });
+      }
+      [materialsSearch, materialsCategory].forEach(el => el && el.addEventListener('input', applyMaterialsFilter));
+      // Materials upload title meta
+      const materialUploadForm = document.getElementById('materialUploadForm');
+      if (materialUploadForm) {
+        materialUploadForm.addEventListener('submit', (e) => {
+          const t = document.getElementById('matTitle');
+          const d = document.getElementById('matDesc');
+          const c = document.getElementById('matCategory');
+          const v = document.getElementById('matVis');
+          const l = document.getElementById('matLink');
+          const base = (t?.value || '').trim();
+          const desc = (d?.value || '').trim();
+          const cat = (c?.value || 'Notes');
+          const vis = (v?.value || '1');
+          const link = (l?.value || '').trim();
+          let meta = `[cat:${cat}][vis:${vis}]`;
+          if (desc) meta += `[desc:${desc}]`;
+          if (link) meta += `[link:${link}]`;
+          if (t) t.value = `${base} ${meta}`;
+        });
+      }
+    </script>
+</body>
+
+</html>

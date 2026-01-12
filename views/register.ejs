@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration | EduPortal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+   <link rel="icon" href="/assets/centre-logo-PNG.png" type="image/png">
+  <link rel="stylesheet" href="/css/Style.css">
+  <script src="/js/Script.js" defer></script>
+  <style>
+    :root { 
+      --step-accent: #7b2cff; 
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --input-bg: #f9fafb;
+      --border-color: #e5e7eb;
+      --text-primary: #333;
+      --text-secondary: #666;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+    }
+    
+    .page { 
+      opacity: 0; 
+      transform: translateY(12px); 
+      transition: var(--transition);
+      min-height: calc(100vh - 120px);
+      padding-bottom: 40px;
+    }
+    
+    .page.in { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+    
+    /* Hero Section */
+    .hero { 
+      padding: 3rem 1rem;
+      text-align: center;
+      background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    
+    .hero h1 { 
+      font-size: 2.25rem;
+      font-weight: 800; 
+      margin: 0 0 0.5rem;
+      background: linear-gradient(135deg, #7b2cff, #9a4dff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+    
+    .hero p { 
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    /* Main Container */
+    .register-container { 
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      width: 100%;
+    }
+    
+    /* Progress Steps */
+    .lp-steps { 
+      position: relative;
+      margin: 2rem auto 2.5rem;
+      max-width: 900px;
+    }
+    
+    .lp-steps .line-bg { 
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 22px;
+      height: 4px;
+      background: #eee;
+      border-radius: 4px;
+    }
+    
+    .lp-steps .line-fg { 
+      position: absolute;
+      left: 22px;
+      top: 22px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--step-accent), var(--step-accent));
+      border-radius: 4px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    
+    .lp-steps .steps { 
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      position: relative;
+      z-index: 2;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    
+    .lp-steps .steps::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .lp-step { 
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      min-width: 120px;
+      position: relative;
+    }
+    
+    .lp-step .circle { 
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2px solid #e6e6e6;
+      background: #fff;
+      color: var(--text-primary);
+      font-weight: 700;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .lp-step .label { 
+      font-weight: 700;
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      text-align: center;
+      white-space: nowrap;
+    }
+    
+    .lp-step.active .circle { 
+      border-color: var(--step-accent);
+      background: var(--step-accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(123, 44, 255, 0.12);
+    }
+    
+    .lp-step.completed .circle { 
+      border-color: var(--step-accent);
+      background: var(--step-accent);
+      color: #fff;
+    }
+    
+    .lp-step.completed .circle::after {
+      content: '✓';
+      font-size: 1.2rem;
+    }
+    
+    /* Form Styles */
+    .register-form { 
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      padding: 2rem;
+      margin: 0 auto;
+      max-width: 1000px;
+    }
+    
+    .register-grid { 
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+    }
+    
+    .register-left, 
+    .register-right { 
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    
+    .register-right { 
+      background: #fafafa;
+      border: 1px dashed #ddd;
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+    }
+    
+    .form-group {
+      margin-bottom: 0.5rem;
+    }
+    
+    label { 
+      display: block;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+    
+    .input-box { 
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      background: var(--input-bg);
+      border: 2px solid var(--border-color);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .input-box:focus-within { 
+      background: #fff;
+      border-color: var(--step-accent);
+      box-shadow: 0 0 0 4px rgba(123, 44, 255, 0.1);
+    }
+    
+    .input-box:hover { 
+      border-color: #c4b5fd;
+    }
+    
+    .input-box i { 
+      color: var(--step-accent);
+      font-size: 1.125rem;
+      margin-right: 0.75rem;
+      flex-shrink: 0;
+    }
+    
+    .input-box input,
+    .input-box select,
+    .input-box textarea { 
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 0.9375rem;
+      font-family: inherit;
+      color: var(--text-primary);
+    }
+    
+    .input-box input::placeholder {
+      color: #9ca3af;
+    }
+    
+    .input-box select {
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.5rem center;
+      background-size: 1.2em;
+      padding-right: 2.5rem;
+    }
+    
+    /* Photo Upload */
+    .photo-upload-box {
+      border: 2px dashed var(--border-color);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: #fff;
+      margin-top: 0.5rem;
+    }
+    
+    .photo-upload-box:hover {
+      border-color: var(--step-accent);
+      background: #f9f5ff;
+    }
+    
+    .photo-upload-box i {
+      font-size: 2rem;
+      color: var(--step-accent);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    
+    .photo-upload-box input[type="file"] {
+      display: none;
+    }
+    
+    .photo-preview {
+      width: 120px;
+      height: 120px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      display: none;
+      border: 1px solid #eee;
+    }
+    
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      border: none;
+      background: var(--step-accent);
+      color: white;
+      width: 100%;
+      margin-top: 1.5rem;
+    }
+    
+    .btn:hover {
+      background: #6a1ad4;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(123, 44, 255, 0.2);
+    }
+    
+    .btn:active {
+      transform: translateY(0);
+    }
+    
+    .btn i {
+      margin-right: 0.5rem;
+    }
+    
+    /* Form Help Text */
+    .form-text {
+      font-size: 0.8125rem;
+      color: #6b7280;
+      margin-top: 0.25rem;
+      line-height: 1.4;
+    }
+    
+    .register-info {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 8px;
+      padding: 1rem;
+      font-size: 0.875rem;
+      color: #0369a1;
+      margin-top: 1rem;
+    }
+    
+    .register-info p {
+      margin: 0;
+      line-height: 1.5;
+    }
+    
+    .register-info i {
+      margin-right: 0.5rem;
+      color: #0ea5e9;
+    }
+    
+    /* Auth Switch */
+    .auth-switch { 
+      text-align: center;
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #eee;
+      font-size: 0.9375rem;
+    }
+    
+    .auth-switch a { 
+      color: var(--step-accent);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s;
+      margin-left: 0.25rem;
+    }
+    
+    .auth-switch a:hover { 
+      color: #6a00ff;
+      text-decoration: underline;
+    }
+    
+    /* Error Messages */
+    .alert {
+      padding: 0.875rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      display: flex;
+      align-items: flex-start;
+      line-height: 1.5;
+    }
+    
+    .alert i {
+      margin-right: 0.5rem;
+      font-size: 1.1em;
+      margin-top: 0.1em;
+    }
+    
+    .alert-danger {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+    }
+    
+    .alert-success {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #15803d;
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 1200px) {
+      .register-container {
+        padding: 1.25rem;
+      }
+      
+      .register-form {
+        padding: 1.75rem;
+      }
+      
+      .lp-steps {
+        margin: 1.5rem auto 2rem;
+      }
+    }
+    
+    @media (max-width: 1024px) { 
+      .register-grid { 
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      
+      .register-right { 
+        margin-top: 0.5rem;
+        border-left: none;
+        border-top: 1px dashed #ddd;
+        padding: 1.5rem;
+      }
+      
+      .lp-steps { 
+        margin: 1.5rem auto 2rem;
+      }
+      
+      .lp-step .circle {
+        width: 40px;
+        height: 40px;
+        font-size: 0.9375rem;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .hero {
+        padding: 2.5rem 1rem;
+      }
+      
+      .hero h1 {
+        font-size: 1.875rem;
+      }
+      
+      .hero p {
+        font-size: 1rem;
+      }
+      
+      .register-container { 
+        padding: 1rem;
+      }
+      
+      .register-form { 
+        padding: 1.5rem;
+      }
+      
+      .lp-steps .steps { 
+        justify-content: flex-start;
+        padding-bottom: 12px;
+      }
+      
+      .lp-step { 
+        min-width: 100px;
+      }
+      
+      .lp-step .label {
+        font-size: 0.75rem;
+      }
+      
+      .input-box {
+        padding: 0.7rem 0.875rem;
+      }
+      
+      .input-box i {
+        font-size: 1rem;
+      }
+    }
+    
+    @media (max-width: 576px) { 
+      .register-container { 
+        padding: 0.75rem;
+      }
+      
+      .register-form { 
+        padding: 1.25rem;
+        border-radius: 12px;
+      }
+      
+      .register-grid { 
+        gap: 1.25rem;
+      }
+      
+      .register-right { 
+        padding: 1.25rem;
+      }
+      
+      .lp-steps { 
+        margin: 1.25rem auto 1.5rem;
+      }
+      
+      .lp-step { 
+        min-width: 90px;
+      }
+      
+      .lp-step .circle { 
+        width: 36px;
+        height: 36px;
+        font-size: 0.875rem;
+      }
+      
+      .lp-step .label { 
+        font-size: 0.6875rem;
+      }
+      
+      .lp-steps .line-bg, 
+      .lp-steps .line-fg { 
+        top: 18px;
+      }
+      
+      .hero { 
+        padding: 2rem 0.75rem;
+      }
+      
+      .hero h1 { 
+        font-size: 1.625rem;
+      }
+      
+      .hero p { 
+        font-size: 0.9375rem;
+      }
+      
+      .btn {
+        padding: 0.75rem;
+        font-size: 0.9375rem;
+      }
+      
+      .photo-upload-box {
+        padding: 1.25rem 1rem;
+      }
+      
+      .photo-preview {
+        width: 100px;
+        height: 100px;
+      }
+      
+      .register-info {
+        font-size: 0.8125rem;
+        padding: 0.875rem;
+      }
+      
+      .auth-switch { 
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        font-size: 0.875rem;
+      }
+    }
+    
+    @media (max-width: 400px) {
+      .register-container { 
+        padding: 0.5rem;
+      }
+      
+      .register-form { 
+        padding: 1.125rem 0.875rem;
+        border-radius: 10px;
+      }
+      
+      .hero h1 { 
+        font-size: 1.5rem;
+      }
+      
+      .hero p {
+        font-size: 0.875rem;
+      }
+      
+      .lp-step { 
+        min-width: 80px;
+      }
+      
+      .lp-step .circle { 
+        width: 34px;
+        height: 34px;
+        font-size: 0.8125rem;
+      }
+      
+      .lp-step .label { 
+        font-size: 0.625rem;
+      }
+      
+      .input-box {
+        padding: 0.6rem 0.75rem;
+      }
+      
+      .input-box i {
+        font-size: 0.9375rem;
+        margin-right: 0.5rem;
+      }
+      
+      label { 
+        font-size: 0.875rem;
+        margin-bottom: 0.375rem;
+      }
+      
+      .btn {
+        font-size: 0.875rem;
+        padding: 0.6875rem;
+      }
+    }
+    
+    /* Print Styles */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      
+      body, .register-form {
+        background: #fff !important;
+        color: #000 !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      
+      .register-grid {
+        display: block !important;
+      }
+      
+      .register-right {
+        border: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+        margin-top: 2rem !important;
+      }
+      
+      .btn, .auth-switch {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <%- include('partials/Header') %>
+  <main class="page">
+    <section class="hero">
+      <h1>Student Registration</h1>
+      <p>Create your account to access the dashboard</p>
+    </section>
+    <section class="register-container">
+      <div class="lp-steps" aria-hidden="false">
+        <div class="line-bg"></div>
+        <div class="line-fg" id="lpLine"></div>
+        <div class="steps">
+          <div class="lp-step" data-step="1">
+            <div class="circle"><span class="num">1</span></div>
+            <div class="label">Personal Details</div>
+          </div>
+          <div class="lp-step" data-step="2">
+            <div class="circle"><span class="num">2</span></div>
+            <div class="label">ID Proof</div>
+          </div>
+          <div class="lp-step" data-step="3">
+            <div class="circle"><span class="num">3</span></div>
+            <div class="label">Pay &amp; Register</div>
+          </div>
+        </div>
+      </div>
+
+      <form id="registerForm" class="register-form" method="POST" action="/student/register/complete" enctype="multipart/form-data" novalidate>
+        <div class="register-grid">
+          <div class="register-left">
+            <label>Full Name</label>
+            <div class="input-box">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" name="name" placeholder="Enter full name" required>
+            </div>
+
+            <label>Father's Name</label>
+            <div class="input-box">
+              <i class="fa-solid fa-user-tie"></i>
+              <input type="text" name="fatherName" placeholder="Enter father's name" required>
+            </div>
+
+            <label>Registration Number</label>
+            <div class="input-box">
+              <i class="fa-solid fa-id-card-clip"></i>
+              <input type="text" value="<%= typeof nextReg !== 'undefined' ? nextReg : '' %>" placeholder="Auto-generated" disabled>
+              <input type="hidden" name="regNumber" value="<%= typeof nextReg !== 'undefined' ? nextReg : '' %>">
+            </div>
+
+            <label>Date of Birth</label>
+            <div class="input-box">
+              <i class="fa-solid fa-calendar-day"></i>
+              <input type="date" name="dob" required>
+            </div>
+
+            <label>Mobile Number</label>
+            <div class="input-box">
+              <i class="fa-solid fa-phone"></i>
+              <input type="tel" name="mobile" placeholder="Enter mobile number" required>
+            </div>
+
+            <label>Aadhar Number (optional)</label>
+            <div class="input-box">
+              <i class="fa-solid fa-id-card"></i>
+              <input type="text" name="aadhar" placeholder="Enter Aadhar number">
+            </div>
+
+            <label>Email Address</label>
+            <div class="input-box">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" name="email" placeholder="Enter email address" required>
+            </div>
+
+            <label>Address</label>
+            <div class="input-box">
+              <i class="fa-solid fa-location-dot"></i>
+              <input type="text" name="address" placeholder="Enter full address" required>
+            </div>
+
+            <label>Course</label>
+            <div class="input-box">
+              <i class="fa-solid fa-book"></i>
+              <select name="courseName" required style="width:100%; border:none; outline:none;">
+                <option value="">Select course</option>
+                <% (courseNames || []).forEach(c => { %>
+                  <option value="<%= c %>"><%= c %></option>
+                <% }) %>
+              </select>
+            </div>
+          </div>
+
+          <div class="register-right">
+            <label>Upload Your Photo</label>
+            <div class="photo-upload-box" id="photoUploadBox">
+              <img id="photoPreview" class="photo-preview" alt="Preview" style="display: none;">
+              <i class="fa-solid fa-image"></i>
+              <div class="photo-upload-text">
+                <div>Click to upload photo</div>
+                <div class="form-text">JPG, PNG (Max 2MB)</div>
+              </div>
+              <input type="file" id="photoInput" name="photo" accept="image/*" required style="display: none;">
+            </div>
+            <div class="register-info">
+              <p>Your registration number and date of birth will be used later for login and certificate verification.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-card">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:8px;">
+            <div style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#f0ecff;color:#6a00ff;"><i class="fa-solid fa-lock"></i></div>
+            <div style="font-weight:800; color:#333;">Secure Payment</div>
+            <div style="margin-left:auto; font-weight:800; color:#222;">Registration Fee: ₹200</div>
+          </div>
+          <div style="font-size:12px; color:#666;">One-time, non-refundable</div>
+        </div>
+        <input type="hidden" name="razorpay_payment_id" id="rzp_payment_id">
+        <input type="hidden" name="razorpay_order_id" id="rzp_order_id">
+        <input type="hidden" name="razorpay_signature" id="rzp_signature">
+
+        <button type="submit" class="btn">
+          <i class="fas fa-user-plus"></i> Register Now
+        </button>
+        <p id="payError" class="reg-message reg-error" style="display:none;"></p>
+        <div class="auth-switch">
+          Already have an account? <a href="/login">Login here</a>
+        </div>
+      </form>
+    </section>
+  </main>
+  <%- include('partials/Footer') %>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{ document.querySelector('.page')?.classList.add('in'); });
+    (function(){
+      const form = document.getElementById('registerForm');
+      if(!form) return;
+      const steps = Array.from(document.querySelectorAll('.lp-step'));
+      const line = document.getElementById('lpLine');
+      function complete(i){ 
+        steps.forEach((el,idx)=>{ 
+          el.classList.remove('active','completed','upcoming'); 
+          if(idx<i) el.classList.add('completed'); 
+          else if(idx===i) el.classList.add('active');
+          else el.classList.add('upcoming');
+        }); 
+        const percent = i / (steps.length - 1) * 100;
+        if(line) line.style.width = percent + '%';
+      }
+      function check(){
+        const s1 = ['name','fatherName','dob','mobile','email','address'].every(n=>{ const el=form.querySelector('[name="'+n+'"]'); return el && String(el.value||'').trim().length>0; });
+        const s2 = (()=>{ const p=form.querySelector('[name="photo"]'); return p && p.files && p.files.length>0; })();
+        const active = !s1 ? 0 : (!s2 ? 1 : 2); 
+        complete(active);
+      }
+      form.querySelectorAll('input,select').forEach(el=>{ el.addEventListener('input',check); el.addEventListener('change',check); });
+      check();
+    })();
+  </script>
+  <script>
+    const payBtn = document.getElementById('payBtn');
+    const form = document.getElementById('registerForm');
+    const payError = document.getElementById('payError');
+    function showError(msg){ if(payError){ payError.textContent=msg; payError.style.display='block'; } }
+    function clearError(){ if(payError){ payError.textContent=''; payError.style.display='none'; } }
+    async function createOrder(){
+      const res = await fetch('/payment/create-order',{ method:'POST' });
+      if(!res.ok) throw new Error('Failed to initialize payment');
+      const data = await res.json();
+      if(!data.success || !data.order_id){ throw new Error(data.error || 'Unable to initialize payment'); }
+      return data;
+    }
+    function disableBtn(d){ payBtn.disabled=d; payBtn.style.opacity=d?'.7':'1'; payBtn.style.cursor=d?'not-allowed':'pointer'; }
+    payBtn?.addEventListener('click', async ()=>{
+      clearError();
+      try{
+        disableBtn(true);
+        if(typeof Razorpay==='undefined') throw new Error('Payment library not loaded');
+        const order = await createOrder();
+        const name = form.querySelector('input[name="name"]')?.value || '';
+        const email = form.querySelector('input[name="email"]')?.value || '';
+        const mobile = form.querySelector('input[name="mobile"]')?.value || '';
+        const options = {
+          key: order.key_id,
+          amount: order.amount,
+          currency: order.currency,
+          name: 'Learning Point',
+          description: 'Student Registration',
+          order_id: order.order_id,
+          prefill: { name, email, contact: mobile },
+          theme: { color: '#7b2cff' },
+          handler: function (response) {
+            document.getElementById('rzp_payment_id').value = response.razorpay_payment_id;
+            document.getElementById('rzp_order_id').value = response.razorpay_order_id;
+            document.getElementById('rzp_signature').value = response.razorpay_signature;
+            form.submit();
+          },
+          modal: { ondismiss: function () { disableBtn(false); } }
+        };
+        const rzp = new Razorpay(options);
+        rzp.on('payment.failed', function () { showError('Payment failed. Please try again.'); disableBtn(false); });
+        rzp.open();
+      } catch(e){ showError(e.message || 'Unable to start payment'); disableBtn(false); }
+    });
+  </script>
+</body>
+</html>

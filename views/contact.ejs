@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – Learning Point Computer Institute</title>
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="icon" href="/assets/centre-logo-PNG.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="/js/Script.js" defer></script>
+</head>
+<body>
+   <!-- FOOTER -->
+  <%- include('partials/Header') %>
+  <div class="contact-hero">
+    <h1>Get in Touch</h1>
+    <p>Ready to start your tech journey? We're here to help you every step of the way. Contact our expert team for personalized guidance and course recommendations.</p>
+    <div class="contact-badges">
+      <span class="badge"><i class="fa fa-phone"></i> 24/7 Support</span>
+      <span class="badge"><i class="fa fa-envelope"></i> Quick Response</span>
+      <span class="badge"><i class="fa fa-location-dot"></i> Multiple Locations</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="contact-section">
+      <div class="contact-intro">
+        <h2>Let's Start a Conversation</h2>
+        <p>Whether you're looking to advance your career, learn new skills, or transform your future, our team is ready to guide you toward the perfect educational path. Reach out through any of the methods below.</p>
+      </div>
+      <div class="contact-layout">
+        <div class="contact-methods">
+          <div class="method-card reveal">
+            <div class="method-icon"><i class="fa fa-phone"></i></div>
+            <div class="method-body">
+              <h3 class="method-title">Phone Support</h3>
+              <p>Speak with our education consultants</p>
+              <div class="method-meta">
+                <div>+91 9927065127</div>
+                <div>+91 7088894664</div>
+                <div class="method-status">24/7 Available</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-card reveal">
+            <div class="method-icon"><i class="fa fa-envelope"></i></div>
+            <div class="method-body">
+              <h3 class="method-title">Email Support</h3>
+              <p>Send us your questions anytime</p>
+              <div class="method-meta">
+                <div>learningpointcomputer@gmail.com</div>
+         
+                <div class="method-status">Response within 2 hours</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-card reveal">
+            <div class="method-icon"><i class="fa fa-location-dot"></i></div>
+            <div class="method-body">
+              <h3 class="method-title">Visit Our Campus</h3>
+              <p>Come see our state-of-the-art facilities</p>
+              <div class="method-meta">
+                <div>Jaspur,Uttarakhand,India</div>
+                <div>near eid gah rd,Bebhind government hospital</div>
+                <div class="method-status">Mon–Sat: 8AM–8PM</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-card reveal">
+            <div class="method-icon"><i class="fa fa-comments"></i></div>
+            <div class="method-body">
+              <h3 class="method-title">Live Chat</h3>
+              <p>Get instant answers to your questions</p>
+              <div class="method-meta">
+                <div>Available on our website</div>
+                <div>Quick response guaranteed</div>
+                <div class="method-status">Mon–Fri: 9AM–6PM</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="method-card reveal">
+            <div class="method-icon"><i class="fa fa-hashtag"></i></div>
+            <div class="method-body">
+              <h3 class="method-title">Follow Us</h3>
+              <p>Stay connected and get the latest updates</p>
+              <div class="socials-row">
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-youtube"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" method="POST" action="/contact">
+          <h3>Send Us a Message</h3>
+          <p>Fill out the form below and we'll get back to you within 24 hours. All fields marked with * are required.</p>
+          <div class="form-row">
+            <input type="text" name="firstName" placeholder="First Name *" required>
+            <input type="text" name="lastName" placeholder="Last Name *" required>
+          </div>
+          <div class="form-row">
+            <input type="email" name="email" placeholder="Email Address *" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+          </div>
+          <div class="form-row">
+            <select name="course">
+              <option>Select a course (optional)</option>
+              <option>Full Stack Web Development</option>
+              <option>Python & Data Science</option>
+              <option>Adobe Creative Suite</option>
+              <option>Tally Prime & GST</option>
+            </select>
+          </div>
+          <div class="radio-row">
+            <label><input type="radio" name="pref" value="email" checked> Email</label>
+            <label><input type="radio" name="pref" value="phone"> Phone</label>
+            <label><input type="radio" name="pref" value="both"> Both</label>
+          </div>
+          <textarea id="messageBox" name="message" rows="6" placeholder="Message *" required maxlength="500"></textarea>
+          <div class="char-count" id="charCount">0/500 characters</div>
+          <label class="newsletter"><input type="checkbox" name="newsletter"> Subscribe to our newsletter for course updates and tech industry insights</label>
+          <button type="submit" class="send-btn"><i class="fa fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+  </section>
+
+  <section class="branch-section">
+      <div class="branch-grid">
+        <div class="branch-cards">
+          <div class="branch-card reveal">
+            <div class="branch-icon"><i class="fa fa-location-dot"></i></div>
+            <div class="branch-body">
+              <h3>Downtown Branch</h3>
+              <p>near eid gah rd,Bebhind government hospital</p>
+              <p><i class="fa fa-phone"></i> +1 (555) 987-6543</p>
+              <p><i class="fa fa-clock"></i> Mon–Fri: 9:00 AM – 7:00 PM</p>
+              <div class="branch-tags"><span>Evening Classes</span><span>Weekend Workshops</span><span>Parking Available</span></div>
+            </div>
+          </div>
+          <div class="branch-card reveal">
+            <div class="branch-icon"><i class="fa fa-globe"></i></div>
+            <div class="branch-body">
+              <h3>Online Learning Hub</h3>
+              <p> Center – Accessible Worldwide</p>
+              <p><i class="fa fa-phone"></i> +1 (555) 456-7890</p>
+              <p><i class="fa fa-headset"></i> 24/7 Online Support</p>
+              <div class="branch-tags"><span>Live Sessions</span><span>Recorded Classes</span><span>Virtual Labs</span></div>
+            </div>
+          </div>
+        </div>
+       <a href="https://maps.app.goo.gl/2rKHdkcLUW8AHnkj9">
+         <div class="map-box">
+           <!-- START MAP SECTION -->
+           <div style="border-radius:14px; overflow:hidden; width:100%; height:100%; min-height:380px;">
+             <iframe
+               src="https://www.google.com/maps?q=Learning+Point+Computer+Institute,+Jaspur,+Udham+Singh+Nagar,+Uttarakhand,+India&output=embed"
+               width="100%" height="100%" style="border:0; display:block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+           </div>
+           <!-- END MAP SECTION -->
+         </div>
+       </a>
+      </div>
+  </section>
+
+  <section class="visit-banner reveal">
+    <h2>Can't Visit In Person?</h2>
+    <p>Schedule a virtual campus tour or join one of our online information sessions to learn more about our programs and facilities.</p>
+    <div class="visit-actions">
+      <a href="#" class="visit-btn"><i class="fa fa-desktop"></i> Virtual Tour</a>
+      <a href="#" class="visit-btn outline"><i class="fa fa-calendar"></i> Schedule Visit</a>
+    </div>
+  </section>
+
+  <section class="faq-section">
+    <h2 class="faq-title">Frequently Asked Questions</h2>
+    <p class="faq-subtitle">Find answers to common questions about our programs, admissions, and services.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question"><span>What are your admission requirements?</span><i class="fa fa-plus"></i></button>
+        <div class="faq-answer">Our admissions require basic educational qualifications and an interest in technology. Specific requirements vary by course and level.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span>Do you offer flexible scheduling options?</span><i class="fa fa-plus"></i></button>
+        <div class="faq-answer">We offer morning, evening, and weekend classes, as well as fully online options with 24/7 access to course materials.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span>What kind of job placement assistance do you provide?</span><i class="fa fa-plus"></i></button>
+        <div class="faq-answer">Career guidance, resume building, mock interviews, and placement drives with partner companies.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span>Are there financing options available?</span><i class="fa fa-plus"></i></button>
+        <div class="faq-answer">Installment plans and scholarship opportunities are available for eligible students.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span>Can I visit the campus before enrolling?</span><i class="fa fa-plus"></i></button>
+        <div class="faq-answer">Yes, schedule a campus visit or take our virtual tour to explore facilities and meet our team.</div>
+      </div>
+    </div>
+    <div class="faq-cta">
+      <a href="#" class="visit-btn"><i class="fa fa-phone"></i> Call Us Now</a>
+      <a href="#" class="visit-btn outline"><i class="fa fa-comments"></i> Live Chat</a>
+    </div>
+  </section>
+  </main>
+
+   <!-- FOOTER -->
+  <%- include('partials/Footer') %>
+  <script>
+    const messageBox = document.getElementById('messageBox');
+    const charCount = document.getElementById('charCount');
+    if (messageBox && charCount) {
+      messageBox.addEventListener('input', function() {
+        const length = this.value.length;
+        charCount.textContent = length + '/500 characters';
+        if (length > 450) {
+          charCount.style.color = '#e03131';
+        } else if (length > 400) {
+          charCount.style.color = '#f59e0b';
+        } else {
+          charCount.style.color = '#6b7280';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

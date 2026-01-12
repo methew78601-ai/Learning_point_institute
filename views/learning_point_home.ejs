@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Point – Modern EdTech</title>
+  <meta name="description" content="Learning Point: premium, modern educational platform with animated experiences and rich course catalog.">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="icon" href="/assets/centre-logo-PNG.png" type="image/png">
+  <link rel="stylesheet" href="/css/lp.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="/js/lp-data.js" defer></script>
+  <script src="/js/lp.js" defer></script>
+</head>
+<body class="lp-body">
+  <%- include('partials/Header') %>
+
+  <main id="lp-main">
+    <!-- HERO -->
+    <section class="lp-hero" aria-label="Hero">
+      <div class="lp-hero-inner">
+        <h1 class="lp-brand" aria-label="Learning Point">Learning Point</h1>
+        <p class="lp-tagline">Premium, minimal, modern learning — smooth by design</p>
+        <a class="lp-cta" href="#courses">Explore Courses</a>
+      </div>
+    </section>
+
+    <!-- RAIL / TRAIN -->
+    <section class="lp-rail" aria-label="Rail Animation">
+      <div class="rail-wrapper">
+        <div class="rail-track"></div>
+        <ul class="rail-stops">
+          <li class="stop"><span>Learning Point</span></li>
+          <li class="stop"><span>Learning Point</span></li>
+          <li class="stop"><span>Learning Point</span></li>
+          <li class="stop"><span>Learning Point</span></li>
+          <li class="stop"><span>Learning Point</span></li>
+        </ul>
+        <div class="rail-train" aria-hidden="true">
+          <div class="train-body"></div>
+          <div class="train-window"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSES GRID -->
+    <section id="courses" class="lp-courses" aria-label="Courses">
+      <header class="lp-section-header">
+        <h2>Courses</h2>
+        <p>Choose a path and jump into a dedicated animated course page.</p>
+      </header>
+      <div class="lp-filters" aria-label="Course Filters">
+        <button class="lp-pill active" data-filter="all">All</button>
+        <button class="lp-pill" data-filter="programming">Programming</button>
+        <button class="lp-pill" data-filter="fundamentals">Computer Fundamentals</button>
+        <button class="lp-pill" data-filter="accounting">Accounting</button>
+        <button class="lp-pill" data-filter="design">Graphic Design</button>
+      </div>
+
+      <div class="lp-grid" id="lp-grid">
+        <!-- Cards injected from lp-data.js at runtime -->
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/Footer') %>
+</body>
+</html>

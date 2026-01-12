@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= course.name %> – Learning Point</title>
+  <meta name="description" content="Learn <%= course.name %> with practical training, certification, and career guidance.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+   <link rel="icon" href="/assets/centre-logo-PNG.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="/js/Script.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #6a00ff;
+      --primary-dark: #5200cc;
+      --accent: #8b5cf6;
+      --bg: #f8fbff;
+      --bg-soft: #eef7ff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --radius: 20px;
+      --shadow: 0 10px 20px rgba(106,0,255,0.08);
+      --shadow-soft: 0 6px 14px rgba(0,0,0,0.06);
+    }
+    body { background: linear-gradient(180deg, #f6fbff, #eef7ff); color: var(--text); font-family: 'Inter', 'Nunito', Arial, sans-serif; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+    .hero {
+      background: linear-gradient(135deg, #ffffff, #e6f4ff);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 2fr 1fr; gap: 24px;
+      padding: 28px;
+      margin: 16px 0 24px;
+      border: 1px solid #eef0f6;
+    }
+    .hero h1 { font-size: 2rem; font-weight: 900; color: var(--text); }
+    .hero p.tagline { font-size: 1rem; color: var(--muted); margin-top: 6px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0; }
+    .meta .chip {
+      background: #ede9fe; color: #5b21b6; padding: 8px 12px; border-radius: 999px; font-weight: 800; font-size: 0.85rem; transition: transform .2s ease;
+    }
+    .meta .chip:hover { transform: translateY(-2px); }
+    .hero-actions { display: flex; gap: 12px; margin-top: 16px; }
+    .btn-primary { background: var(--primary); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 800; border: none; box-shadow: var(--shadow-soft); }
+    .btn-secondary { background: #f3f4f6; color: var(--text); padding: 10px 16px; border-radius: 10px; font-weight: 800; border: 1px solid #e5e7eb; }
+    .hero .media {
+      border-radius: 16px; overflow: hidden; border: 1px solid #eef0f6; background: var(--bg-soft); display: grid; place-items: center; transition: transform .35s ease;
+    }
+    .hero .media:hover { transform: scale(1.02); }
+    .section { background: linear-gradient(135deg, #ffffff, #e8f4ff); border: 1px solid #eef0f6; border-radius: var(--radius); box-shadow: var(--shadow-soft); padding: 24px; margin-bottom: 24px; }
+    .section h2 { font-size: 1.4rem; font-weight: 900; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .card { background: linear-gradient(135deg, #ffffff, #eaf5ff); border: 1px solid #eef0f6; border-radius: 16px; padding: 16px; transition: box-shadow .3s ease, transform .3s ease; }
+    .list { display: grid; gap: 10px; }
+    .list li { list-style: none; padding: 10px 12px; background: linear-gradient(135deg, #ffffff, #f0f7ff); border: 1px solid #eef0f6; border-radius: 10px; font-weight: 700; color: #374151; transition: transform .25s ease; }
+    .list li:hover { transform: translateX(2px); }
+    .stat-row { display: flex; gap: 16px; flex-wrap: wrap; }
+    .stat { background: linear-gradient(135deg, #ffffff, #f0f7ff); border: 1px solid #eef0f6; border-radius: 12px; padding: 12px 14px; font-weight: 800; color: #4b5563; }
+    .chart-box { position: relative; height: clamp(220px, 40vh, 360px); width: 100%; }
+    .chart-box canvas { width: 100% !important; height: 100% !important; }
+    .no-hover:hover { transform: none !important; box-shadow: var(--shadow-soft) !important; background: inherit !important; color: inherit !important; }
+    .reveal { opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .5s ease; }
+    .in-view { opacity: 1; transform: translateY(0); }
+    @media (max-width: 960px) { .hero { grid-template-columns: 1fr; } .grid-2 { grid-template-columns: 1fr; } .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <%- include('partials/Header') %>
+  <div class="container course-page">
+    <%
+      const name = course.name || 'Course';
+      const level = course.level || 'Beginner';
+      const duration = course.duration || '3 months';
+      const image = course.image || '/assets/img1.jpg';
+      const category = (course.category || '').toLowerCase();
+      const taglines = {
+        fundamentals: `Practical computer training for productivity and confidence`,
+        programming: `Build real-world apps and strengthen core logic`,
+        accounting: `Industry-ready accounting workflows with GST essentials`,
+        design: `Modern design skills for branding and creativity`,
+        'design & technical': `Technical design skills for professional outcomes`,
+        others: `Skill enhancement for career and daily life`
+      };
+      const tagline = taglines[category] || `Professional training for ${name}`;
+      function topicsFor(n, cat) {
+        const s = n.toLowerCase();
+        if (s.includes('word')) return ['Introduction to MS Word','Document formatting','Styles & layouts','Tables & images','Mail merge','Headers, footers & printing'];
+        if (s.includes('excel')) return ['Formulas & functions','Pivot tables','Charts & dashboards','Data cleaning','Conditional formatting','Reports & printing'];
+        if (s.includes('powerpoint')) return ['Slide design','Animations','Transitions','Layouts & themes','Presenter view','Export & printing'];
+        if (s.includes('tally')) return ['Company setup','Ledgers & vouchers','GST entries','Reports & statements','Inventory basics','Backup & security'];
+        if (s.includes('python')) return ['Syntax & flow control','Functions & modules','Data analysis basics','Visualization','Projects'];
+        if (s.includes('html') || s.includes('css') || s.includes('javascript')) return ['Semantic HTML','Responsive CSS','JavaScript basics','DOM & events','Forms & validation'];
+        if (cat === 'accounting') return ['Principles','Ledgers','GST basics','Reports','Practical exercises'];
+        if (cat === 'programming') return ['Syntax','Logic & structures','Data handling','Projects','Best practices'];
+        if (cat.includes('design')) return ['Color & typography','Layouts','Tools & workflows','Assets & exports','Portfolio tips'];
+        return ['Introduction','Core tools','Best practices','Projects','Certification'];
+      }
+      const topics = topicsFor(name, category);
+      const overview = [
+        `${name} is a professional course designed for practical usage.`,
+        `This course builds strong foundations and real-world applicability.`,
+        `Useful in offices, industry, freelancing, and government opportunities.`
+      ];
+      const scope = [
+        `Required across offices, schools, companies, and service centers`,
+        `Valuable for government and private sector roles`,
+        `Helps begin a career with confidence and practical exposure`
+      ];
+      const years = ['2019','2020','2021','2022','2023','2024'];
+      const base = category === 'programming' ? 14 : category === 'accounting' ? 11 : category.includes('design') ? 10 : 9;
+      const demand = years.map((_,i)=> base + i*2);
+      const salary = {
+        fresherMin: category === 'programming' ? 15000 : category === 'accounting' ? 12000 : 10000,
+        fresherMax: category === 'programming' ? 25000 : category === 'accounting' ? 18000 : 18000,
+        expMin: category === 'programming' ? 30000 : category === 'accounting' ? 25000 : 25000,
+        expMax: category === 'programming' ? 50000 : category === 'accounting' ? 45000 : 40000
+      };
+      const salaryLabels = ['Year 1','Year 2','Year 3','Year 4','Year 5'];
+      const salaryValues = salaryLabels.map((_,i)=> salary.fresherMin + i*2000);
+    %>
+    <section class="hero reveal">
+      <div>
+        <h1><%= name %></h1>
+        <p class="tagline"><%= tagline %></p>
+        <div class="meta">
+          <span class="chip"><%= level %></span>
+          <span class="chip"><%= duration %></span>
+          <span class="chip"><%= course.category %></span>
+        </div>
+        <div class="hero-actions">
+          <a href="/contact" class="btn-primary">Enroll Now</a>
+          <a href="/course" class="btn-secondary">Back to Courses</a>
+        </div>
+      </div>
+      <div class="media">
+        <img src="<%= image %>" alt="<%= name %>" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+    </section>
+    <section class="section reveal">
+      <div class="grid-2">
+        <div class="card no-hover">
+          <h2>Course Overview</h2>
+          <div class="list">
+            <% overview.forEach(o => { %><div class="stat"><%= o %></div><% }) %>
+          </div>
+        </div>
+        <div class="card no-hover">
+          <h2>Topics Covered</h2>
+          <ul class="list">
+            <% topics.forEach(t => { %><li><%= t %></li><% }) %>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section reveal">
+      <h2>Career Scope in India</h2>
+      <div class="grid-3">
+        <% scope.forEach(s => { %><div class="card"><div class="list"><div><%= s %></div></div></div><% }) %>
+        <div class="card">
+          <div class="list">
+            <div>Suitable for students, job seekers, office staff</div>
+            <div>Useful for business owners and freelancers</div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section reveal">
+      <div class="grid-2">
+        <div class="card no-hover">
+          <h2>Job Demand in India</h2>
+          <div class="chart-box"><canvas id="demandChart"></canvas></div>
+        </div>
+        <div class="card no-hover">
+          <h2>Salary / Package</h2>
+          <div class="stat-row">
+            <div class="stat">Fresher: ₹<%= salary.fresherMin.toLocaleString() %> – ₹<%= salary.fresherMax.toLocaleString() %>/month</div>
+            <div class="stat">Experienced: ₹<%= salary.expMin.toLocaleString() %> – ₹<%= salary.expMax.toLocaleString() %>/month</div>
+          </div>
+          <div class="chart-box" style="margin-top:12px;"><canvas id="salaryChart"></canvas></div>
+        </div>
+      </div>
+    </section>
+    <section class="section reveal">
+      <h2>Who Should Join</h2>
+      <div class="grid-3">
+        <div class="card"><div class="list"><div>Students</div></div></div>
+        <div class="card"><div class="list"><div>Job seekers</div></div></div>
+        <div class="card"><div class="list"><div>Office staff</div></div></div>
+        <div class="card"><div class="list"><div>Business owners</div></div></div>
+        <div class="card"><div class="list"><div>Freelancers</div></div></div>
+      </div>
+    </section>
+    <section class="section reveal">
+      <h2>Why Learn at Learning Point</h2>
+      <div class="grid-3">
+        <div class="card"><div class="list"><div>Practical training</div></div></div>
+        <div class="card"><div class="list"><div>Certificate</div></div></div>
+        <div class="card"><div class="list"><div>Affordable fees</div></div></div>
+        <div class="card"><div class="list"><div>Industry-oriented syllabus</div></div></div>
+      </div>
+    </section>
+  </div>
+  <%- include('partials/Footer') %>
+  <script>
+    const years = <%- JSON.stringify(years) %>;
+    const demandValues = <%- JSON.stringify(demand) %>;
+    const salaryLabels = <%- JSON.stringify(salaryLabels) %>;
+    const salaryValues = <%- JSON.stringify(salaryValues) %>;
+    Chart.defaults.font.family = "Inter, Arial, sans-serif";
+    Chart.defaults.color = '#6b7280';
+    const dc = document.getElementById('demandChart').getContext('2d');
+    const demandChart = new Chart(dc, {
+      type: 'bar',
+      data: { labels: years, datasets: [{ label: 'Demand Index', data: demandValues, backgroundColor: 'rgba(106,0,255,0.25)', borderColor: '#6a00ff', borderWidth: 2 }] },
+      options: { responsive: true, maintainAspectRatio: false, scales: { y: { beginAtZero: true } }, plugins: { legend: { display: false } } }
+    });
+    const sc = document.getElementById('salaryChart').getContext('2d');
+    const grad = sc.createLinearGradient(0,0,0,320); grad.addColorStop(0,'rgba(139,92,246,0.25)'); grad.addColorStop(1,'rgba(139,92,246,0.05)');
+    const salaryChart = new Chart(sc, {
+      type: 'line',
+      data: { labels: salaryLabels, datasets: [{ label: 'Average Monthly (₹)', data: salaryValues, borderColor: '#8b5cf6', backgroundColor: grad, borderWidth: 3, tension: 0.4, fill: true }] },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true } } }
+    });
+    window.addEventListener('resize', function(){ demandChart.resize(); salaryChart.resize(); });
+  </script>
+</body>
+</html>

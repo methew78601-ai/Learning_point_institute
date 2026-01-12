@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses – Anime Computers</title>
+  <link rel="stylesheet" href="/css/Style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <script src="/js/Script.js" defer></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <%- include('partials/Header') %>
+  <div class="course-hero">
+    <h1>All Courses</h1>
+    <p>Discover comprehensive courses to advance your career and master new technologies.</p>
+    <div class="course-stats">
+      <span><i class="fa fa-users"></i> 10,000+ Students</span>
+      <span><i class="fa fa-book"></i> 50+ Courses</span>
+      <span><i class="fa fa-certificate"></i> Industry Certified</span>
+      <span><i class="fa fa-infinity"></i> Lifetime Access</span>
+    </div>
+  </div>
+
+  <main>
+    <section class="courses-controls">
+      <input class="search-input" type="text" placeholder="Search courses, instructors, or topics...">
+      <div class="chips">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="programming">Programming</button>
+        <button class="chip" data-filter="fundamentals">Computer Fundamentals</button>
+        <button class="chip" data-filter="accounting">Accounting</button>
+        <button class="chip" data-filter="design">Graphic Design</button>
+      </div>
+      <select class="sort-select">
+        <option value="popular">Most Popular</option>
+        <option value="rating">Highest Rated</option>
+        <option value="price_low">Price Low → High</option>
+        <option value="price_high">Price High → Low</option>
+      </select>
+    </section>
+    <div class="courses-status">
+      <span class="result-count"></span>
+      <div class="no-results" style="display:none;">No courses found</div>
+    </div>
+    <section>
+      <div class="popular-grid">
+        <article class="popular-card" data-category="programming">
+          <div class="popular-media">
+            <img src="assets/web developemt.jpg" alt="Full Stack Web Development">
+            <span class="popular-category">Programming</span>
+            <span class="popular-price">$899</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.9</span><span class="popular-stats">(1250 students)</span><span class="popular-duration">6 months</span></div>
+            <h3 class="popular-title">Full Stack Web Development</h3>
+            <p class="popular-desc">HTML, CSS, JavaScript, React, Node.js, databases and deployment.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img2.jpg" alt=""><div><div class="popular-name">Sarah Johnson</div><div class="popular-level">Beginner to Advanced</div></div></div>
+            <div class="popular-tags"><span>Live Projects</span><span>Job Assistance</span><span>Certificate</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card" data-category="design">
+          <div class="popular-media">
+            <img src="assets/adobe.jpg" alt="Adobe Creative Suite Mastery">
+            <span class="popular-category">Graphic Design</span>
+            <span class="popular-price">$699</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.8</span><span class="popular-stats">(890 students)</span><span class="popular-duration">4 months</span></div>
+            <h3 class="popular-title">Adobe Creative Suite Mastery</h3>
+            <p class="popular-desc">Photoshop, Illustrator, InDesign for professional design workflows.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img3.jpg" alt=""><div><div class="popular-name">Michael Chen</div><div class="popular-level">Intermediate</div></div></div>
+            <div class="popular-tags"><span>Portfolio Building</span><span>Industry Projects</span><span>Software License</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card" data-category="programming">
+          <div class="popular-media">
+            <img src="assets/programming.jpg" alt="Python Programming & Data Science">
+            <span class="popular-category">Programming</span>
+            <span class="popular-price">$799</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.9</span><span class="popular-stats">(1100 students)</span><span class="popular-duration">5 months</span></div>
+            <h3 class="popular-title">Python Programming & Data Science</h3>
+            <p class="popular-desc">Python, data analysis, machine learning, visualization, and projects.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img1.jpg" alt=""><div><div class="popular-name">Dr. Emily Rodriguez</div><div class="popular-level">Beginner to Advanced</div></div></div>
+            <div class="popular-tags"><span>Real Data Projects</span><span>ML Algorithms</span><span>Industry Certificate</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card" data-category="accounting">
+          <div class="popular-media">
+            <img src="assets/accounting.jpg" alt="Tally Prime & GST">
+            <span class="popular-category">Accounting</span>
+            <span class="popular-price">$499</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.7</span><span class="popular-stats">(720 students)</span><span class="popular-duration">3 months</span></div>
+            <h3 class="popular-title">Tally Prime & GST</h3>
+            <p class="popular-desc">Practical Tally training, voucher entries, ledgers and GST filing.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img2.jpg" alt=""><div><div class="popular-name">Ravi Sharma</div><div class="popular-level">Beginner</div></div></div>
+            <div class="popular-tags"><span>Practical Sessions</span><span>GST Basics</span><span>Reports</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card" data-category="fundamentals">
+          <div class="popular-media">
+            <img src="assets/fundamental.jpg" alt="MS Office Essentials">
+            <span class="popular-category">Fundamentals</span>
+            <span class="popular-price">$399</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.6</span><span class="popular-stats">(680 students)</span><span class="popular-duration">3 months</span></div>
+            <h3 class="popular-title">MS Office Essentials</h3>
+            <p class="popular-desc">Word, Excel, PowerPoint fundamentals for productivity and careers.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img3.jpg" alt=""><div><div class="popular-name">Anita Kapoor</div><div class="popular-level">Beginner</div></div></div>
+            <div class="popular-tags"><span>Hands-on</span><span>Templates</span><span>Certificate</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card" data-category="fundamentals">
+          <div class="popular-media">
+            <img src="assets/img2.jpg" alt="Computer Networking Foundations">
+            <span class="popular-category">Fundamentals</span>
+            <span class="popular-price">$449</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.7</span><span class="popular-stats">(720 students)</span><span class="popular-duration">3 months</span></div>
+            <h3 class="popular-title">Computer Networking Foundations</h3>
+            <p class="popular-desc">IP addressing, routing, protocols, and troubleshooting basics.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img1.jpg" alt=""><div><div class="popular-name">Neha Verma</div><div class="popular-level">Intermediate</div></div></div>
+            <div class="popular-tags"><span>Labs</span><span>Packet Tracer</span><span>Assessment</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card" data-category="design">
+          <div class="popular-media">
+            <img src="assets/adobe.jpg" alt="Illustrator Design Mastery">
+            <span class="popular-category">Graphic Design</span>
+            <span class="popular-price">$649</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.8</span><span class="popular-stats">(830 students)</span><span class="popular-duration">4 months</span></div>
+            <h3 class="popular-title">Illustrator Design Mastery</h3>
+            <p class="popular-desc">Vector graphics, branding, and advanced illustration techniques.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img3.jpg" alt=""><div><div class="popular-name">Michael Chen</div><div class="popular-level">Intermediate</div></div></div>
+            <div class="popular-tags"><span>Branding</span><span>Vectors</span><span>Portfolio</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card" data-category="design">
+          <div class="popular-media">
+            <img src="assets/fundamental.jpg" alt="UI/UX Prototyping">
+            <span class="popular-category">Graphic Design</span>
+            <span class="popular-price">$599</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.7</span><span class="popular-stats">(760 students)</span><span class="popular-duration">4 months</span></div>
+            <h3 class="popular-title">UI/UX Prototyping</h3>
+            <p class="popular-desc">Wireframing, prototyping, and usability-focused interface design.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img2.jpg" alt=""><div><div class="popular-name">Sarah Johnson</div><div class="popular-level">Intermediate</div></div></div>
+            <div class="popular-tags"><span>Figma</span><span>Case Studies</span><span>Portfolio</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card" data-category="programming">
+          <div class="popular-media">
+            <img src="assets/programming.jpg" alt="Data Structures & Algorithms">
+            <span class="popular-category">Programming</span>
+            <span class="popular-price">$749</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.8</span><span class="popular-stats">(900 students)</span><span class="popular-duration">5 months</span></div>
+            <h3 class="popular-title">Data Structures & Algorithms</h3>
+            <p class="popular-desc">Core algorithms, complexity, and coding interview preparation.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img1.jpg" alt=""><div><div class="popular-name">Ravi Sharma</div><div class="popular-level">Intermediate</div></div></div>
+            <div class="popular-tags"><span>DSA</span><span>Practice</span><span>Certification</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+
+        <article class="popular-card" data-category="fundamentals">
+          <div class="popular-media">
+            <img src="assets/e.jpg" alt="Advanced Excel & Power BI">
+            <span class="popular-category">Fundamentals</span>
+            <span class="popular-price">$549</span>
+          </div>
+          <div class="popular-body">
+            <div class="popular-rating"><i class="fa fa-star"></i><span>4.8</span><span class="popular-stats">(880 students)</span><span class="popular-duration">4 months</span></div>
+            <h3 class="popular-title">Advanced Excel & Power BI</h3>
+            <p class="popular-desc">Data cleaning, pivot tables, dashboards, and BI workflows.</p>
+            <div class="popular-instructor"><img class="popular-avatar" src="assets/img1.jpg" alt=""><div><div class="popular-name">Neha Verma</div><div class="popular-level">Intermediate</div></div></div>
+            <div class="popular-tags"><span>Dashboards</span><span>Analytics</span><span>Certification</span></div>
+            <a class="popular-cta" href="#">Enroll Now</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+   <!-- FOOTER -->
+  <%- include('partials/Footer') %>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "priyank-project",
+  "version": "1.0.0",
+  "main": "app.js",
+  "scripts": {
+    
+     "start": "node app.js"
+  },
+
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.11"
+  }
+}

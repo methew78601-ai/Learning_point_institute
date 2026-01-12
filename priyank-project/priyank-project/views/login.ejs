@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Ganga Academy</title>
+
+    <!-- FONT AWESOME -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- MAIN CSS -->
+    <link rel="stylesheet" href="/css/Style.css">
+</head>
+
+<body>
+
+<%- include('partials/Header') %>
+
+<section class="hero">
+    <h1>Welcome Back</h1>
+    <p>Login to access your dashboard</p>
+</section>
+
+<section class="login-container">
+    <div class="login-card">
+
+        <div class="tabs">
+            <button class="tab-btn active">👤 Student Login</button>
+            <a href="/admin/login" class="tab-btn">🛡️ Admin Login</a>
+        </div>
+
+        <!-- ✅ FORM START -->
+        <form class="form-area" method="POST" action="/student/check">
+
+            <div class="form-icon">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+
+            <h2>Student Dashboard</h2>
+            <p class="subtitle">Login using Registration Number & DOB</p>
+
+            <!-- REG NUMBER -->
+            <label>Registration Number</label>
+            <div class="input-box">
+                <i class="fa-solid fa-id-card"></i>
+                <input
+                    type="text"
+                    name="regNumber"
+                    placeholder="Enter Registration Number"
+                    required>
+            </div>
+
+            <!-- DOB -->
+            <label>Date of Birth</label>
+            <div class="input-box">
+                <i class="fa-solid fa-calendar"></i>
+                <input
+                    type="date"
+                    name="dob"
+                    required>
+            </div>
+
+            <!-- ERROR -->
+            <% if (error) { %>
+                <p class="error-msg"><%= error %></p>
+            <% } %>
+
+            <!-- SUBMIT -->
+            <button type="submit" class="signin-btn">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+            </button>
+
+        </form>
+        <!-- ✅ FORM END -->
+
+    </div>
+</section>
+
+<%- include('partials/Footer') %>
+
+<script src="/js/Script.js"></script>
+</body>
+</html>
